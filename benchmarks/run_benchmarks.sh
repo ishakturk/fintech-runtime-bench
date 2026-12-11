@@ -18,6 +18,20 @@ log() {
   echo "[$(date -u '+%H:%M:%S')] $*"
 }
 
+retry() {
+  local attempts="$1"; shift
+  local n=1
+  until "$@"; do
+    if [ "$n" -ge "$attempts" ]; then
+      log "Command failed after ${attempts} attempts: $*"
+      return 1
+    fi
+    log "Attempt ${n}/${attempts} failed; retrying in $((n * 5))s: $*"
+    sleep $((n * 5))
+    n=$((n + 1))
+  done
+}
+
 profile_for() {
   case "$1" in
     java-8-spring)  echo "java8" ;;
@@ -124,8 +138,9 @@ open(sys.argv[1], "w").write(json.dumps(info, indent=2))
 ' "${RESULTS_ROOT}/environment.json"
 
 log "=== Building Helper Tools & Booting Shared Infra ==="
-docker build -t frb-bench-tools -f "${REPO_ROOT}/benchmarks/Dockerfile.tools" "${REPO_ROOT}/benchmarks"
-docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" up -d postgres redis redpanda redpanda-init sanctions-init
+retry 5 docker build -t frb-bench-tools -f "${REPO_ROOT}/benchmarks/Dockerfile.tools" "${REPO_ROOT}/benchmarks"
+retry 5 docker pull grafana/k6:0.55.0
+retry 5 docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" up -d postgres redis redpanda redpanda-init sanctions-init
 
 log "=== Waiting for Postgres, Redis, Redpanda & Sanctions Seed ==="
 for i in $(seq 1 60); do
@@ -145,7 +160,7 @@ for stack in ${STACKS}; do
   container="frb-${stack}"
   log "=== Building ${stack} ==="
   t0=$(date +%s)
-  docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" build "${stack}"
+  retry 5 docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" build "${stack}"
   t1=$(date +%s)
   build_sec=$(( t1 - t0 ))
   img_bytes=$(docker image inspect "fintech-runtime-bench-${stack}:latest" --format "{{.Size}}")
