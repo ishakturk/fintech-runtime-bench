@@ -100,41 +100,51 @@ def monitor_drain(service_url: str, target_count: int, timeout_s: float, output_
                 break
         except Exception:
             pass
-        time.sleep(0.2)
+        time.sleep(0.05)
 
-    start_val = read_counter(metrics_url)
+    t_start = time.perf_counter()
+    c_first = None
     t_first = None
-    t_end = None
-    current = start_val
+    c_last = 0.0
+    t_last = t_start
     monitor_deadline = time.time() + timeout_s
 
     while time.time() < monitor_deadline:
         try:
             current = read_counter(metrics_url)
         except Exception:
-            time.sleep(0.2)
+            time.sleep(0.05)
             continue
 
-        processed = current - start_val
-        if processed > 0 and t_first is None:
-            t_first = time.perf_counter()
-        if processed >= target_count:
-            t_end = time.perf_counter()
-            break
-        time.sleep(0.25)
+        now = time.perf_counter()
+        c_last = current
+        t_last = now
 
-    processed = max(0.0, current - start_val)
-    elapsed = (t_end - t_first) if (t_first and t_end and t_end > t_first) else (
-        (time.perf_counter() - t_first) if t_first else timeout_s
-    )
-    rate = processed / elapsed if elapsed > 0 else 0.0
+        if current > 0 and c_first is None:
+            c_first = current
+            t_first = now
+
+        if current >= target_count:
+            break
+        time.sleep(0.1)
+
+    # If consumer started draining before first poll, measure pure steady-state drain rate
+    # from (t_first, c_first) -> (t_last, c_last); if it finished in a single poll interval,
+    # fall back to (t_start, 0) -> (t_last, c_last).
+    if c_first is not None and t_first is not None and (t_last - t_first) >= 0.25 and (c_last - c_first) > 0:
+        elapsed = t_last - t_first
+        rate = (c_last - c_first) / elapsed
+        total_elapsed = t_last - t_start
+    else:
+        total_elapsed = max(0.05, t_last - t_start)
+        rate = c_last / total_elapsed
 
     result = {
         "target_messages": target_count,
-        "processed_messages": int(processed),
-        "drain_seconds": round(elapsed, 3),
+        "processed_messages": int(c_last),
+        "drain_seconds": round(total_elapsed, 3),
         "messages_per_second": round(rate, 2),
-        "completed": processed >= target_count,
+        "completed": c_last >= target_count,
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(result, indent=2), encoding="utf-8")

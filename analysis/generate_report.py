@@ -269,7 +269,7 @@ def add_bar_labels(ax, bars, fmt="{:.1f}", offset=3):
             )
 
 
-def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
+def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict, env: dict):
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
     plt.rcParams["figure.facecolor"] = "#0F172A"
     plt.rcParams["savefig.facecolor"] = "#0F172A"
@@ -359,9 +359,10 @@ def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
     ax1.set_xticklabels(labels)
     add_bar_labels(ax1, b1, "{:.0f}")
 
+    w5k = int(env.get("w5_messages", 200000)) // 1000
     kfk = [p2g[s]["w5"]["msgs_per_sec"] for s in stack_ids]
     b2 = ax2.bar(x, kfk, color=colors, width=0.55)
-    style_ax(ax2, "W5: Redpanda Async Clearing Drain (200k Events, 2GB)", "Messages / Second (higher is better)")
+    style_ax(ax2, f"W5: Redpanda Async Clearing Drain ({w5k}k Events, 2GB)", "Messages / Second (higher is better)")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels)
     add_bar_labels(ax2, b2, "{:,.0f}")
@@ -545,7 +546,7 @@ def main():
         for s_id, _, _ in STACKS
     }
 
-    generate_charts(p512, p2g, meta, finops)
+    generate_charts(p512, p2g, meta, finops, env)
     section_md = build_markdown_report(env, meta, p512, p2g, finops)
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
