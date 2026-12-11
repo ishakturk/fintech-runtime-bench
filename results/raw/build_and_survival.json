@@ -1,0 +1,37 @@
+{
+  "go-service": {
+    "build_seconds": 39,
+    "image_size_mb": 9.65,
+    "source_loc": 2575,
+    "survived_256mb": true,
+    "startup_256mb_ms": 138
+  },
+  "java-21-spring": {
+    "build_seconds": 38,
+    "image_size_mb": 160.01,
+    "source_loc": 2328,
+    "survived_256mb": false,
+    "startup_256mb_ms": -1
+  },
+  "java-25-spring": {
+    "build_seconds": 51,
+    "image_size_mb": 178.36,
+    "source_loc": 2347,
+    "survived_256mb": true,
+    "startup_256mb_ms": 4153
+  },
+  "java-8-spring": {
+    "build_seconds": 39,
+    "image_size_mb": 140.73,
+    "source_loc": 3451,
+    "survived_256mb": false,
+    "startup_256mb_ms": -1
+  },
+  "rust-service": {
+    "build_seconds": 162,
+    "image_size_mb": 33.32,
+    "source_loc": 2628,
+    "survived_256mb": true,
+    "startup_256mb_ms": 142
+  }
+}

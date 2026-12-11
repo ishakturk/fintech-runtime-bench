@@ -1,0 +1,8 @@
+{
+  "stack": "java-8-spring",
+  "build_seconds": 39,
+  "image_size_mb": 140.73,
+  "source_loc": 3451,
+  "survived_256mb": false,
+  "startup_256mb_ms": -1
+}

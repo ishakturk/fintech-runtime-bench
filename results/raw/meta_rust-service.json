@@ -1,0 +1,8 @@
+{
+  "stack": "rust-service",
+  "build_seconds": 162,
+  "image_size_mb": 33.32,
+  "source_loc": 2628,
+  "survived_256mb": true,
+  "startup_256mb_ms": 142
+}

@@ -1,0 +1,1351 @@
+{
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "p(99.9)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 60120.854844
+  },
+  "metrics": {
+    "statement_duration_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 2.7180816199999973,
+        "p(99.9)": 4.655497126000001,
+        "max": 4.892772,
+        "avg": 1.4599876782419983,
+        "min": 0.859813,
+        "med": 1.284848,
+        "p(90)": 2.0538022,
+        "p(95)": 2.2234467999999996
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0.022211,
+        "p(90)": 0.0318599,
+        "p(95)": 0.03762955,
+        "p(99)": 0.05761532999999999,
+        "p(99.9)": 0.1262709690000047,
+        "max": 0.274448,
+        "avg": 0.023588074275926508,
+        "min": 0.006913
+      }
+    },
+    "vus_max": {
+      "values": {
+        "value": 100,
+        "min": 100,
+        "max": 100
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "transfer_duration_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 2.503589478358379,
+        "min": 1.855257,
+        "med": 2.390581,
+        "p(90)": 2.8537182000000003,
+        "p(95)": 3.2475282,
+        "p(99)": 4.543225980000001,
+        "p(99.9)": 8.499030084000005,
+        "max": 11.606764
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99.9)": 8.300191377000226,
+        "max": 11.606764,
+        "avg": 2.173507552164435,
+        "min": 0.692409,
+        "med": 2.282479,
+        "p(90)": 2.7332247,
+        "p(95)": 3.0208416499999995,
+        "p(99)": 4.23047936
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 3.704448,
+        "avg": 0.0030566865462472747,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0.12950546,
+        "p(99.9)": 0.17451097900000354
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 1
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 2.9473019000000003,
+        "p(95)": 3.2682159499999996,
+        "p(99)": 4.505249529999995,
+        "p(99.9)": 8.70315092300004,
+        "max": 12.220555,
+        "avg": 2.368643779593777,
+        "min": 0.966783,
+        "med": 2.4477265
+      }
+    },
+    "http_req_duration": {
+      "contains": "time",
+      "values": {
+        "med": 2.282479,
+        "p(90)": 2.7332247,
+        "p(95)": 3.0208416499999995,
+        "p(99)": 4.23047936,
+        "p(99.9)": 8.300191377000226,
+        "max": 11.606764,
+        "avg": 2.173507552164435,
+        "min": 0.692409
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "p(99.9)": 0,
+        "max": 0,
+        "avg": 0
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 6422,
+        "rate": 106.81817510186167
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.009166499999999998,
+        "p(99)": 0.18346020999999998,
+        "p(99.9)": 0.25054311400000645,
+        "max": 3.761675,
+        "avg": 0.008795915291186545,
+        "min": 0.002094,
+        "med": 0.004178,
+        "p(90)": 0.006361000000000005
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 6302,
+        "fails": 0
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 2047345,
+        "rate": 34053.823840535806
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.06690429999999999,
+        "p(99)": 0.0843602,
+        "p(99.9)": 0.12237768800000068,
+        "max": 0.487697,
+        "avg": 0.04479904624727503,
+        "min": 0.023554,
+        "med": 0.04293,
+        "p(90)": 0.060012
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 6422
+      },
+      "type": "rate"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 11026448,
+        "rate": 183404.71087131303
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 6302,
+        "rate": 104.82219549858802
+      }
+    },
+    "http_req_waiting": {
+      "values": {
+        "max": 11.515263,
+        "avg": 2.1051204316412346,
+        "min": 0.643611,
+        "med": 2.2199425,
+        "p(90)": 2.6530521,
+        "p(95)": 2.9453386999999993,
+        "p(99)": 4.12792768,
+        "p(99.9)": 8.102311002000107
+      },
+      "type": "trend",
+      "contains": "time"
+    }
+  },
+  "setup_data": {
+    "accounts": [
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.115125Z",
+        "currency": "USD",
+        "iban": "US001565825C48034C069042",
+        "id": "1565825c-4803-4c06-9042-9181215c3053",
+        "owner_name": "Bench Customer 0",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "iban": "DE00EFE1B5A94CDE45DAA0E0",
+        "id": "efe1b5a9-4cde-45da-a0e0-e6ad00f440e4",
+        "owner_name": "Bench Customer 1",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.117807Z",
+        "currency": "EUR"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.119640Z",
+        "currency": "GBP",
+        "iban": "GB00048073CDA9B44272BBC3",
+        "id": "048073cd-a9b4-4272-bbc3-6526b1504463",
+        "owner_name": "Bench Customer 2"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.121344Z",
+        "currency": "TRY",
+        "iban": "TR00E30E88D9A6A7495B8334",
+        "id": "e30e88d9-a6a7-495b-8334-e0e0e12a4988",
+        "owner_name": "Bench Customer 3",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "currency": "USD",
+        "iban": "US009B5D4C20F6B9464BACB2",
+        "id": "9b5d4c20-f6b9-464b-acb2-50629e3c203b",
+        "owner_name": "Bench Customer 4",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.122388Z"
+      },
+      {
+        "id": "67809f2d-0a2a-404c-ab49-f42bfa5f9646",
+        "owner_name": "Bench Customer 5",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.123280Z",
+        "currency": "EUR",
+        "iban": "DE0067809F2D0A2A404CAB49"
+      },
+      {
+        "id": "8181f8c4-5c2c-4178-b54e-23b7a75eb1e1",
+        "owner_name": "Bench Customer 6",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.124137Z",
+        "currency": "GBP",
+        "iban": "GB008181F8C45C2C4178B54E"
+      },
+      {
+        "currency": "TRY",
+        "iban": "TR00470A13F5F21942329B25",
+        "id": "470a13f5-f219-4232-9b25-84a5db13e700",
+        "owner_name": "Bench Customer 7",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.125218Z"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.126013Z",
+        "currency": "USD",
+        "iban": "US007798B75FF35F40EA94BA",
+        "id": "7798b75f-f35f-40ea-94ba-2051ef5ba8f6",
+        "owner_name": "Bench Customer 8",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "id": "6f1912ed-025c-486c-869b-9daa28704134",
+        "owner_name": "Bench Customer 9",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.126861Z",
+        "currency": "EUR",
+        "iban": "DE006F1912ED025C486C869B"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.127959Z",
+        "currency": "GBP",
+        "iban": "GB00C1C91DBE0ED14080B07D",
+        "id": "c1c91dbe-0ed1-4080-b07d-564824d6a941",
+        "owner_name": "Bench Customer 10",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "currency": "TRY",
+        "iban": "TR003F671DBA962F4B2C8552",
+        "id": "3f671dba-962f-4b2c-8552-78a05383d329",
+        "owner_name": "Bench Customer 11",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.128771Z"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.129640Z",
+        "currency": "USD",
+        "iban": "US00A3CE5B31762E4D90A2C3",
+        "id": "a3ce5b31-762e-4d90-a2c3-1efb6a09437e",
+        "owner_name": "Bench Customer 12"
+      },
+      {
+        "iban": "DE00BB74BDB5C754480B8CCD",
+        "id": "bb74bdb5-c754-480b-8ccd-67dc9d09e182",
+        "owner_name": "Bench Customer 13",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.130616Z",
+        "currency": "EUR"
+      },
+      {
+        "owner_name": "Bench Customer 14",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.131475Z",
+        "currency": "GBP",
+        "iban": "GB00F5678051A553461D975F",
+        "id": "f5678051-a553-461d-975f-3580712a14b9"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.132269Z",
+        "currency": "TRY",
+        "iban": "TR0085ACFDB4F6D041238002",
+        "id": "85acfdb4-f6d0-4123-8002-bf786ec14bfd",
+        "owner_name": "Bench Customer 15",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "id": "90459e85-78e0-4990-8e5a-9026105363fe",
+        "owner_name": "Bench Customer 16",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.133235Z",
+        "currency": "USD",
+        "iban": "US0090459E8578E049908E5A"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE006B1B5908885B4EB5BD6B",
+        "id": "6b1b5908-885b-4eb5-bd6b-83b116de5361",
+        "owner_name": "Bench Customer 17",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.134083Z"
+      },
+      {
+        "owner_name": "Bench Customer 18",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.134886Z",
+        "currency": "GBP",
+        "iban": "GB0041DB29F0CE2847A4AD74",
+        "id": "41db29f0-ce28-47a4-ad74-402ae7696452"
+      },
+      {
+        "owner_name": "Bench Customer 19",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.135875Z",
+        "currency": "TRY",
+        "iban": "TR00370A3F81B2A04A949C37",
+        "id": "370a3f81-b2a0-4a94-9c37-f90fdd3b2a56"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.136707Z",
+        "currency": "USD",
+        "iban": "US005CF5D38DA1054D10A49B",
+        "id": "5cf5d38d-a105-4d10-a49b-e63386b4288a",
+        "owner_name": "Bench Customer 20",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "owner_name": "Bench Customer 21",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.137524Z",
+        "currency": "EUR",
+        "iban": "DE00ADCB07CC23F446699ECB",
+        "id": "adcb07cc-23f4-4669-9ecb-cfa3b4e9839a"
+      },
+      {
+        "iban": "GB009CF47EE63A524D36B395",
+        "id": "9cf47ee6-3a52-4d36-b395-73e2a1f0c194",
+        "owner_name": "Bench Customer 22",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.138387Z",
+        "currency": "GBP"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.139280Z",
+        "currency": "TRY",
+        "iban": "TR00FC6F3FD0607A40469B8B",
+        "id": "fc6f3fd0-607a-4046-9b8b-b2fe86dd4d03",
+        "owner_name": "Bench Customer 23",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00"
+      },
+      {
+        "iban": "US00C18935F9C45B48B7BE41",
+        "id": "c18935f9-c45b-48b7-be41-5920f3a1c341",
+        "owner_name": "Bench Customer 24",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.140177Z",
+        "currency": "USD"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE00B5998079C9B64CDB9743",
+        "id": "b5998079-c9b6-4cdb-9743-1ef7ce145d18",
+        "owner_name": "Bench Customer 25",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.141028Z"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.141849Z",
+        "currency": "GBP",
+        "iban": "GB00CDC440DDD8B84AA59908",
+        "id": "cdc440dd-d8b8-4aa5-9908-90982dede4f0",
+        "owner_name": "Bench Customer 26"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.142713Z",
+        "currency": "TRY",
+        "iban": "TR006BA814782C8C48169792",
+        "id": "6ba81478-2c8c-4816-9792-e05f7ee8ba7b",
+        "owner_name": "Bench Customer 27",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "currency": "USD",
+        "iban": "US00AC9B8D87CE28454AAAB2",
+        "id": "ac9b8d87-ce28-454a-aab2-8967cbf7102a",
+        "owner_name": "Bench Customer 28",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.143577Z"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.144398Z",
+        "currency": "EUR",
+        "iban": "DE00C460BC8FF42A44C5BFB6",
+        "id": "c460bc8f-f42a-44c5-bfb6-b32b6ee5e425",
+        "owner_name": "Bench Customer 29",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "iban": "GB0040719BEBFA6445118C1C",
+        "id": "40719beb-fa64-4511-8c1c-10b9d3150e87",
+        "owner_name": "Bench Customer 30",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.145216Z",
+        "currency": "GBP"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.146036Z",
+        "currency": "TRY",
+        "iban": "TR000497FC86D52D4CC0B2D2",
+        "id": "0497fc86-d52d-4cc0-b2d2-d2bf0ef77eb8",
+        "owner_name": "Bench Customer 31",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "owner_name": "Bench Customer 32",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.146870Z",
+        "currency": "USD",
+        "iban": "US00EAC94CB0FDEB46C29360",
+        "id": "eac94cb0-fdeb-46c2-9360-2d154cb2d796"
+      },
+      {
+        "iban": "DE0096B06996FC2E4FA2AE0B",
+        "id": "96b06996-fc2e-4fa2-ae0b-ee5a8fbf3c51",
+        "owner_name": "Bench Customer 33",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.147683Z",
+        "currency": "EUR"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.152730Z",
+        "currency": "GBP",
+        "iban": "GB00B9FCDC88EEE54CDB836C",
+        "id": "b9fcdc88-eee5-4cdb-836c-80ff95060c7e",
+        "owner_name": "Bench Customer 34",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "owner_name": "Bench Customer 35",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.153965Z",
+        "currency": "TRY",
+        "iban": "TR00FD86B9D28EBB4CABB5AD",
+        "id": "fd86b9d2-8ebb-4cab-b5ad-019a11ffd6cc"
+      },
+      {
+        "iban": "US00DC8D09F7897F4D499C17",
+        "id": "dc8d09f7-897f-4d49-9c17-f79b2e4bd87c",
+        "owner_name": "Bench Customer 36",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.154884Z",
+        "currency": "USD"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE00E7D9C70797DB41FF8956",
+        "id": "e7d9c707-97db-41ff-8956-89f15543191b",
+        "owner_name": "Bench Customer 37",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.155861Z"
+      },
+      {
+        "currency": "GBP",
+        "iban": "GB009439123399E741F9B3FF",
+        "id": "94391233-99e7-41f9-b3ff-22e6dc3d9303",
+        "owner_name": "Bench Customer 38",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.156694Z"
+      },
+      {
+        "currency": "TRY",
+        "iban": "TR0009A2E1542BF6436EA733",
+        "id": "09a2e154-2bf6-436e-a733-e09b5beaa524",
+        "owner_name": "Bench Customer 39",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.157517Z"
+      },
+      {
+        "owner_name": "Bench Customer 40",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.158337Z",
+        "currency": "USD",
+        "iban": "US00D316BEC2165642268450",
+        "id": "d316bec2-1656-4226-8450-1ec012ef629f"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.159214Z",
+        "currency": "EUR",
+        "iban": "DE0068FB5457EC154E0B9E86",
+        "id": "68fb5457-ec15-4e0b-9e86-f2186ec680a0",
+        "owner_name": "Bench Customer 41"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.160055Z",
+        "currency": "GBP",
+        "iban": "GB00A2C567A1717B4DFE9F94",
+        "id": "a2c567a1-717b-4dfe-9f94-25f24ebd8d5d",
+        "owner_name": "Bench Customer 42",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.160926Z",
+        "currency": "TRY",
+        "iban": "TR005A2A66F6FCC54FC3B699",
+        "id": "5a2a66f6-fcc5-4fc3-b699-dbd0819e3fc3",
+        "owner_name": "Bench Customer 43",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00"
+      },
+      {
+        "currency": "USD",
+        "iban": "US0006717B65433A4BA1A642",
+        "id": "06717b65-433a-4ba1-a642-609d5b780d25",
+        "owner_name": "Bench Customer 44",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.161792Z"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE00AF002DB9631A49218C76",
+        "id": "af002db9-631a-4921-8c76-3e3189fc339d",
+        "owner_name": "Bench Customer 45",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.162596Z"
+      },
+      {
+        "currency": "GBP",
+        "iban": "GB0076ADD3025CD54246A91F",
+        "id": "76add302-5cd5-4246-a91f-766ee92ad5e4",
+        "owner_name": "Bench Customer 46",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.163382Z"
+      },
+      {
+        "currency": "TRY",
+        "iban": "TR0015794A98FB9041DE9B24",
+        "id": "15794a98-fb90-41de-9b24-b24f9de04fe8",
+        "owner_name": "Bench Customer 47",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.164220Z"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.165100Z",
+        "currency": "USD",
+        "iban": "US00794503E3EA67442D9FB2",
+        "id": "794503e3-ea67-442d-9fb2-e9fef3638362",
+        "owner_name": "Bench Customer 48",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.166148Z",
+        "currency": "EUR",
+        "iban": "DE001908F31383B54891A3A1",
+        "id": "1908f313-83b5-4891-a3a1-d33d25ae0e36",
+        "owner_name": "Bench Customer 49",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "id": "4d29e4a4-7421-474a-979f-b64cb4fdf415",
+        "owner_name": "Bench Customer 50",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.167066Z",
+        "currency": "GBP",
+        "iban": "GB004D29E4A47421474A979F"
+      },
+      {
+        "owner_name": "Bench Customer 51",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.167948Z",
+        "currency": "TRY",
+        "iban": "TR00973B664E3A7B445E8370",
+        "id": "973b664e-3a7b-445e-8370-27bd463315d5"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.168852Z",
+        "currency": "USD",
+        "iban": "US00DFB0AACF151C4F01ADB3",
+        "id": "dfb0aacf-151c-4f01-adb3-324e95dad7d1",
+        "owner_name": "Bench Customer 52",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.169755Z",
+        "currency": "EUR",
+        "iban": "DE006A5A4AB7EF83416BAA65",
+        "id": "6a5a4ab7-ef83-416b-aa65-edfd7fd899de",
+        "owner_name": "Bench Customer 53",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.170605Z",
+        "currency": "GBP",
+        "iban": "GB00EF85660FC0D24331B359",
+        "id": "ef85660f-c0d2-4331-b359-b65fbee2d78c",
+        "owner_name": "Bench Customer 54"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.171404Z",
+        "currency": "TRY",
+        "iban": "TR004D904A52B02B47D3B29B",
+        "id": "4d904a52-b02b-47d3-b29b-3265c5f998c6",
+        "owner_name": "Bench Customer 55",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "iban": "US00FC7CF64269D148709AD1",
+        "id": "fc7cf642-69d1-4870-9ad1-df3ae4b9fe42",
+        "owner_name": "Bench Customer 56",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.172293Z",
+        "currency": "USD"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE006AFCE779CB394298B5E3",
+        "id": "6afce779-cb39-4298-b5e3-070dd0ec0bf9",
+        "owner_name": "Bench Customer 57",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.173203Z"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.174062Z",
+        "currency": "GBP",
+        "iban": "GB0022B9D623707442FA8435",
+        "id": "22b9d623-7074-42fa-8435-c95be21c45c8",
+        "owner_name": "Bench Customer 58",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "id": "3c30836f-727d-4e43-bf88-c6e9ac0fbd93",
+        "owner_name": "Bench Customer 59",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.174923Z",
+        "currency": "TRY",
+        "iban": "TR003C30836F727D4E43BF88"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.175820Z",
+        "currency": "USD",
+        "iban": "US0025343FD0D10F4F218831",
+        "id": "25343fd0-d10f-4f21-8831-3afb7ad17390",
+        "owner_name": "Bench Customer 60",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.176610Z",
+        "currency": "EUR",
+        "iban": "DE00E19EF8B48B444F999F7A",
+        "id": "e19ef8b4-8b44-4f99-9f7a-45a622b02c84",
+        "owner_name": "Bench Customer 61"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.177398Z",
+        "currency": "GBP",
+        "iban": "GB006E116A3F18BC4617932A",
+        "id": "6e116a3f-18bc-4617-932a-3bebc9d25376",
+        "owner_name": "Bench Customer 62"
+      },
+      {
+        "iban": "TR0011784955435C465E94B6",
+        "id": "11784955-435c-465e-94b6-55ac6b062499",
+        "owner_name": "Bench Customer 63",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.178233Z",
+        "currency": "TRY"
+      },
+      {
+        "id": "3958a4c7-42da-4367-872c-076194dc1653",
+        "owner_name": "Bench Customer 64",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.179066Z",
+        "currency": "USD",
+        "iban": "US003958A4C742DA4367872C"
+      },
+      {
+        "id": "16974ba2-1bdd-44e8-ab32-24c99ae2f347",
+        "owner_name": "Bench Customer 65",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.179912Z",
+        "currency": "EUR",
+        "iban": "DE0016974BA21BDD44E8AB32"
+      },
+      {
+        "currency": "GBP",
+        "iban": "GB0085586B533C2C4ABC84AF",
+        "id": "85586b53-3c2c-4abc-84af-a8efb83a4b82",
+        "owner_name": "Bench Customer 66",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.180880Z"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.181746Z",
+        "currency": "TRY",
+        "iban": "TR004E1B2A26B0EB4DF189A2",
+        "id": "4e1b2a26-b0eb-4df1-89a2-9a5971aae21b",
+        "owner_name": "Bench Customer 67",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.182589Z",
+        "currency": "USD",
+        "iban": "US003B248ECA5D454070A3E9",
+        "id": "3b248eca-5d45-4070-a3e9-91f45b6eb5f1",
+        "owner_name": "Bench Customer 68"
+      },
+      {
+        "id": "23388900-b9c5-460c-95fa-7819ed8c5788",
+        "owner_name": "Bench Customer 69",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.183417Z",
+        "currency": "EUR",
+        "iban": "DE0023388900B9C5460C95FA"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.184217Z",
+        "currency": "GBP",
+        "iban": "GB00F60A812200354A57974B",
+        "id": "f60a8122-0035-4a57-974b-33fc2ccfefe1",
+        "owner_name": "Bench Customer 70",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "id": "8751ea19-ae14-461b-afbc-54e88cd6e71e",
+        "owner_name": "Bench Customer 71",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.185033Z",
+        "currency": "TRY",
+        "iban": "TR008751EA19AE14461BAFBC"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.185826Z",
+        "currency": "USD",
+        "iban": "US00F0853FD6A95C413287C6",
+        "id": "f0853fd6-a95c-4132-87c6-af7210286261",
+        "owner_name": "Bench Customer 72",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "id": "bb8adb7d-ff0c-4cdc-80be-57b7f7ece3ae",
+        "owner_name": "Bench Customer 73",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.186717Z",
+        "currency": "EUR",
+        "iban": "DE00BB8ADB7DFF0C4CDC80BE"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.187637Z",
+        "currency": "GBP",
+        "iban": "GB00F8710150FD1143E796A9",
+        "id": "f8710150-fd11-43e7-96a9-4913c0138bf6",
+        "owner_name": "Bench Customer 74",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "owner_name": "Bench Customer 75",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.188572Z",
+        "currency": "TRY",
+        "iban": "TR000DBAF2949CF4448EA65C",
+        "id": "0dbaf294-9cf4-448e-a65c-5fa8e30ace16"
+      },
+      {
+        "currency": "USD",
+        "iban": "US00730B4F654B6B4285A7A3",
+        "id": "730b4f65-4b6b-4285-a7a3-9cd7b040390a",
+        "owner_name": "Bench Customer 76",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.189389Z"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.190240Z",
+        "currency": "EUR",
+        "iban": "DE00C88D18AA57C64909A2FC",
+        "id": "c88d18aa-57c6-4909-a2fc-c895f31feef4",
+        "owner_name": "Bench Customer 77",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "iban": "GB0058269E5415634E9C8B2B",
+        "id": "58269e54-1563-4e9c-8b2b-6e5c5ac35aa2",
+        "owner_name": "Bench Customer 78",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.191175Z",
+        "currency": "GBP"
+      },
+      {
+        "iban": "TR0022006E91719B4B8EA6BB",
+        "id": "22006e91-719b-4b8e-a6bb-3fb39cc2aee8",
+        "owner_name": "Bench Customer 79",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.192055Z",
+        "currency": "TRY"
+      },
+      {
+        "currency": "USD",
+        "iban": "US00C322872A33A84F26B239",
+        "id": "c322872a-33a8-4f26-b239-f616db161224",
+        "owner_name": "Bench Customer 80",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.192825Z"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.193612Z",
+        "currency": "EUR",
+        "iban": "DE00567AF5BC22F84E9A812C",
+        "id": "567af5bc-22f8-4e9a-812c-b9cb8b237ae6",
+        "owner_name": "Bench Customer 81",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "owner_name": "Bench Customer 82",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.194422Z",
+        "currency": "GBP",
+        "iban": "GB001AB0CA293F2E45F5AE7E",
+        "id": "1ab0ca29-3f2e-45f5-ae7e-b482b00d0ed2"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.195282Z",
+        "currency": "TRY",
+        "iban": "TR00F0258E38812A4C898F8A",
+        "id": "f0258e38-812a-4c89-8f8a-f2658d7c3ce0",
+        "owner_name": "Bench Customer 83",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.196161Z",
+        "currency": "USD",
+        "iban": "US0023AE867FE90642778D21",
+        "id": "23ae867f-e906-4277-8d21-310746f0b6dc",
+        "owner_name": "Bench Customer 84",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.197061Z",
+        "currency": "EUR",
+        "iban": "DE00D6910D88D8CB4B29912E",
+        "id": "d6910d88-d8cb-4b29-912e-e060b01e18b8",
+        "owner_name": "Bench Customer 85",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "owner_name": "Bench Customer 86",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.197864Z",
+        "currency": "GBP",
+        "iban": "GB00AA4CA543F9F148308C8E",
+        "id": "aa4ca543-f9f1-4830-8c8e-70942f94c1b3"
+      },
+      {
+        "iban": "TR00A33E3B14EDA444A8AF3B",
+        "id": "a33e3b14-eda4-44a8-af3b-f13dd90e16dc",
+        "owner_name": "Bench Customer 87",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.198755Z",
+        "currency": "TRY"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.199672Z",
+        "currency": "USD",
+        "iban": "US00CA9FC093A28B4890B31A",
+        "id": "ca9fc093-a28b-4890-b31a-c133e1409562",
+        "owner_name": "Bench Customer 88",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "id": "60f29909-1701-4e6b-83d9-ca94c94de8fe",
+        "owner_name": "Bench Customer 89",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.200544Z",
+        "currency": "EUR",
+        "iban": "DE0060F2990917014E6B83D9"
+      },
+      {
+        "id": "25767943-303d-4762-b29c-da8892cad3ab",
+        "owner_name": "Bench Customer 90",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.201388Z",
+        "currency": "GBP",
+        "iban": "GB0025767943303D4762B29C"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.202283Z",
+        "currency": "TRY",
+        "iban": "TR0037B3199AF1BB41E9B85E",
+        "id": "37b3199a-f1bb-41e9-b85e-d87e5fc02302",
+        "owner_name": "Bench Customer 91",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.203121Z",
+        "currency": "USD",
+        "iban": "US00A061BBC6A5BB4FD8B4F3",
+        "id": "a061bbc6-a5bb-4fd8-b4f3-1c70a224b18e",
+        "owner_name": "Bench Customer 92",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "iban": "DE00361701E8528249C596CB",
+        "id": "361701e8-5282-49c5-96cb-0a32704f0a14",
+        "owner_name": "Bench Customer 93",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.203937Z",
+        "currency": "EUR"
+      },
+      {
+        "iban": "GB00BB12E7063216460FA556",
+        "id": "bb12e706-3216-460f-a556-5da08f277f49",
+        "owner_name": "Bench Customer 94",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.204776Z",
+        "currency": "GBP"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.205628Z",
+        "currency": "TRY",
+        "iban": "TR006BA5403DDFBD4145B5C0",
+        "id": "6ba5403d-dfbd-4145-b5c0-8a6c822cc10f",
+        "owner_name": "Bench Customer 95"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.206523Z",
+        "currency": "USD",
+        "iban": "US007AFCFA04E36D478DACB2",
+        "id": "7afcfa04-e36d-478d-acb2-b5bc37c9cad2",
+        "owner_name": "Bench Customer 96",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "iban": "DE00C70E8D066986436D9708",
+        "id": "c70e8d06-6986-436d-9708-49f6b5023e77",
+        "owner_name": "Bench Customer 97",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.207418Z",
+        "currency": "EUR"
+      },
+      {
+        "currency": "GBP",
+        "iban": "GB00A37D15BD06F949FCB0F2",
+        "id": "a37d15bd-06f9-49fc-b0f2-d6b82cccd258",
+        "owner_name": "Bench Customer 98",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.208327Z"
+      },
+      {
+        "id": "a17dfd6a-7da7-4540-b76a-f3937ff7ad33",
+        "owner_name": "Bench Customer 99",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.209136Z",
+        "currency": "TRY",
+        "iban": "TR00A17DFD6A7DA74540B76A"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.209974Z",
+        "currency": "USD",
+        "iban": "US000ECEB60C7F3E4A05BD89",
+        "id": "0eceb60c-7f3e-4a05-bd89-930d45ed0bcc",
+        "owner_name": "Bench Customer 100",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "iban": "DE0019469378AE974C0F8978",
+        "id": "19469378-ae97-4c0f-8978-c78b82269f9b",
+        "owner_name": "Bench Customer 101",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.210804Z",
+        "currency": "EUR"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.211594Z",
+        "currency": "GBP",
+        "iban": "GB0070EA073BE80B4EBAA2BF",
+        "id": "70ea073b-e80b-4eba-a2bf-038f2786571f",
+        "owner_name": "Bench Customer 102",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "id": "5924c034-9815-468e-ac3f-161758e412e1",
+        "owner_name": "Bench Customer 103",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.214408Z",
+        "currency": "TRY",
+        "iban": "TR005924C0349815468EAC3F"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.215356Z",
+        "currency": "USD",
+        "iban": "US003957796F4EE24664BAC0",
+        "id": "3957796f-4ee2-4664-bac0-4da9e3e9215a",
+        "owner_name": "Bench Customer 104"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.216274Z",
+        "currency": "EUR",
+        "iban": "DE0076E46831F2314C958DE3",
+        "id": "76e46831-f231-4c95-8de3-9c10568d6d45",
+        "owner_name": "Bench Customer 105",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "currency": "GBP",
+        "iban": "GB00DEE2314F57734C7E9B34",
+        "id": "dee2314f-5773-4c7e-9b34-d2b8234963b0",
+        "owner_name": "Bench Customer 106",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.217216Z"
+      },
+      {
+        "owner_name": "Bench Customer 107",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.218107Z",
+        "currency": "TRY",
+        "iban": "TR00157554F821EB46F190E3",
+        "id": "157554f8-21eb-46f1-90e3-91b99208d6f8"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.218923Z",
+        "currency": "USD",
+        "iban": "US00F0BC9BD62FC0425D8B2E",
+        "id": "f0bc9bd6-2fc0-425d-8b2e-8748078e575e",
+        "owner_name": "Bench Customer 108",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.219747Z",
+        "currency": "EUR",
+        "iban": "DE00A7BAB5381CDA431C8E0C",
+        "id": "a7bab538-1cda-431c-8e0c-ce10cb3bd3af",
+        "owner_name": "Bench Customer 109",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.220669Z",
+        "currency": "GBP",
+        "iban": "GB00297601E426F3495BB5A0",
+        "id": "297601e4-26f3-495b-b5a0-b876865cbfa7",
+        "owner_name": "Bench Customer 110",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00"
+      },
+      {
+        "created_at": "2026-12-11T20:28:21.221639Z",
+        "currency": "TRY",
+        "iban": "TR00709D3F6CFD1B4600AC79",
+        "id": "709d3f6c-fd1b-4600-ac79-73533c9c471c",
+        "owner_name": "Bench Customer 111",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.222615Z",
+        "currency": "USD",
+        "iban": "US0079BF7E8F03014C96A7FE",
+        "id": "79bf7e8f-0301-4c96-a7fe-b96c7ef69ecc",
+        "owner_name": "Bench Customer 112"
+      },
+      {
+        "owner_name": "Bench Customer 113",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.223503Z",
+        "currency": "EUR",
+        "iban": "DE00D457FCB56EB64D2BBEAA",
+        "id": "d457fcb5-6eb6-4d2b-beaa-b74db5e352d1"
+      },
+      {
+        "iban": "GB000BB7937D229C4CCABD37",
+        "id": "0bb7937d-229c-4cca-bd37-b8e8548f6e6f",
+        "owner_name": "Bench Customer 114",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.224477Z",
+        "currency": "GBP"
+      },
+      {
+        "iban": "TR00E6EC71173E4F4C42919A",
+        "id": "e6ec7117-3e4f-4c42-919a-4daf14799308",
+        "owner_name": "Bench Customer 115",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.225331Z",
+        "currency": "TRY"
+      },
+      {
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.226154Z",
+        "currency": "USD",
+        "iban": "US00EC37450712FB4276BE92",
+        "id": "ec374507-12fb-4276-be92-ac55f9bfc577",
+        "owner_name": "Bench Customer 116",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE00CD2623C463044D66AAB4",
+        "id": "cd2623c4-6304-4d66-aab4-2bc0e866961f",
+        "owner_name": "Bench Customer 117",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.227006Z"
+      },
+      {
+        "iban": "GB00F16F1D07CD7E420189E0",
+        "id": "f16f1d07-cd7e-4201-89e0-b8c6acdb07ad",
+        "owner_name": "Bench Customer 118",
+        "risk_tier": "STANDARD",
+        "balance": "2000000.00",
+        "created_at": "2026-12-11T20:28:21.227918Z",
+        "currency": "GBP"
+      },
+      {
+        "iban": "TR00849E0890A1444DAC9444",
+        "id": "849e0890-a144-4dac-9444-50cb297f34a7",
+        "owner_name": "Bench Customer 119",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:28:21.228784Z",
+        "currency": "TRY"
+      }
+    ]
+  },
+  "root_group": {
+    "checks": [
+      {
+        "name": "statement 200",
+        "path": "::statement 200",
+        "id": "4805b812376ac1aceec8fe16d7ac9862",
+        "passes": 1843,
+        "fails": 0
+      },
+      {
+        "id": "423cc98d286a9029748c95aba79a10e6",
+        "passes": 4459,
+        "fails": 0,
+        "name": "transfer 201",
+        "path": "::transfer 201"
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  }
+}

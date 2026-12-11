@@ -1,0 +1,777 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-11T20:24:06.738174+00:00",
+    "git_sha": "2963d36204cb996747e7b856b9736278be4a5b7a",
+    "os": "Linux 7.0.0-1020-azure",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "cpu_threads": 4,
+    "total_ram_gb": 15.61,
+    "docker_server": "29.4.2",
+    "steady_runs": 3,
+    "w1_rate": 120,
+    "w5_messages": 400000
+  },
+  "build_and_survival": {
+    "go-service": {
+      "build_seconds": 39,
+      "image_size_mb": 9.65,
+      "source_loc": 2575,
+      "survived_256mb": true,
+      "startup_256mb_ms": 138
+    },
+    "java-21-spring": {
+      "build_seconds": 38,
+      "image_size_mb": 160.01,
+      "source_loc": 2328,
+      "survived_256mb": false,
+      "startup_256mb_ms": -1
+    },
+    "java-25-spring": {
+      "build_seconds": 51,
+      "image_size_mb": 178.36,
+      "source_loc": 2347,
+      "survived_256mb": true,
+      "startup_256mb_ms": 4153
+    },
+    "java-8-spring": {
+      "build_seconds": 39,
+      "image_size_mb": 140.73,
+      "source_loc": 3451,
+      "survived_256mb": false,
+      "startup_256mb_ms": -1
+    },
+    "rust-service": {
+      "build_seconds": 162,
+      "image_size_mb": 33.32,
+      "source_loc": 2628,
+      "survived_256mb": true,
+      "startup_256mb_ms": 142
+    }
+  },
+  "512m_1vcpu": {
+    "java-8-spring": {
+      "cold_start_ms": 8206.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.73,
+        "p50": 2.53,
+        "p95": 3.44,
+        "p99": 5.24,
+        "p999": 20.94,
+        "p99_spread": [
+          4.81,
+          8.52
+        ],
+        "errors": 0,
+        "cpu_avg": 17.37,
+        "mem_avg_mib": 343.83,
+        "mem_peak_mib": 344.4,
+        "gc_pause_ms": 807.0
+      },
+      "w2": {
+        "warmup_p50": [
+          832.83,
+          3.59,
+          2.77,
+          2.7,
+          2.65,
+          2.68,
+          2.63,
+          2.58,
+          2.62,
+          2.48,
+          2.47,
+          2.51
+        ],
+        "warmup_p99": [
+          2471.97,
+          69.57,
+          12.57,
+          16.9,
+          4.17,
+          14.36,
+          12.7,
+          4.84,
+          7.13,
+          3.9,
+          5.27,
+          5.45
+        ]
+      },
+      "w3": {
+        "p99_ms": 7.34,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 0.0,
+        "p95_ms": 1306.1,
+        "mem_peak_mib": 442.3,
+        "cpu_avg": 97.02,
+        "gc_pause_ms": 0.0
+      },
+      "w5": {
+        "msgs_per_sec": 76014.24,
+        "drain_seconds": 5.644,
+        "processed": 400000,
+        "mem_peak_mib": 279.9,
+        "cpu_avg": 101.69
+      }
+    },
+    "java-21-spring": {
+      "cold_start_ms": 12544.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.74,
+        "p50": 2.79,
+        "p95": 3.82,
+        "p99": 6.47,
+        "p999": 24.82,
+        "p99_spread": [
+          5.65,
+          7.12
+        ],
+        "errors": 0,
+        "cpu_avg": 15.37,
+        "mem_avg_mib": 497.54,
+        "mem_peak_mib": 498.1,
+        "gc_pause_ms": 1.0
+      },
+      "w2": {
+        "warmup_p50": [
+          1896.91,
+          1217.49,
+          4.05,
+          3.49,
+          3.3,
+          3.29,
+          3.17,
+          3.16,
+          3.13,
+          3.11,
+          3.12,
+          3.08
+        ],
+        "warmup_p99": [
+          3673.55,
+          1995.63,
+          49.23,
+          64.26,
+          7.36,
+          15.87,
+          7.25,
+          6.55,
+          4.72,
+          6.01,
+          6.33,
+          4.65
+        ]
+      },
+      "w3": {
+        "p99_ms": 4.8,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 0.0,
+        "p95_ms": 767.4,
+        "mem_peak_mib": 507.2,
+        "cpu_avg": 91.33,
+        "gc_pause_ms": 0.0
+      },
+      "w5": {
+        "msgs_per_sec": 88293.73,
+        "drain_seconds": 6.422,
+        "processed": 400000,
+        "mem_peak_mib": 467.3,
+        "cpu_avg": 100.87
+      }
+    },
+    "java-25-spring": {
+      "cold_start_ms": 4337.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.77,
+        "p50": 1.59,
+        "p95": 2.25,
+        "p99": 5.82,
+        "p999": 47.45,
+        "p99_spread": [
+          5.23,
+          6.46
+        ],
+        "errors": 0,
+        "cpu_avg": 11.95,
+        "mem_avg_mib": 477.0,
+        "mem_peak_mib": 477.4,
+        "gc_pause_ms": 0.0
+      },
+      "w2": {
+        "warmup_p50": [
+          785.9,
+          2.62,
+          2.21,
+          2.03,
+          1.93,
+          1.91,
+          1.9,
+          1.82,
+          1.79,
+          1.76,
+          1.73,
+          1.74
+        ],
+        "warmup_p99": [
+          2670.04,
+          53.49,
+          25.55,
+          7.92,
+          3.76,
+          3.5,
+          6.26,
+          3.63,
+          22.3,
+          4.47,
+          46.1,
+          9.57
+        ]
+      },
+      "w3": {
+        "p99_ms": 4.67,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 0.0,
+        "p95_ms": 440.9,
+        "mem_peak_mib": 0.0,
+        "cpu_avg": 0.0,
+        "gc_pause_ms": 0.0
+      },
+      "w5": {
+        "msgs_per_sec": 172545.45,
+        "drain_seconds": 3.589,
+        "processed": 400000,
+        "mem_peak_mib": 431.6,
+        "cpu_avg": 101.73
+      }
+    },
+    "go-service": {
+      "cold_start_ms": 476.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.8,
+        "p50": 2.65,
+        "p95": 3.64,
+        "p99": 5.02,
+        "p999": 11.21,
+        "p99_spread": [
+          5.01,
+          5.32
+        ],
+        "errors": 0,
+        "cpu_avg": 15.54,
+        "mem_avg_mib": 33.45,
+        "mem_peak_mib": 34.09,
+        "gc_pause_ms": 1.46
+      },
+      "w2": {
+        "warmup_p50": [
+          2.77,
+          2.89,
+          2.81,
+          2.93,
+          2.79,
+          2.79,
+          2.91,
+          3.1,
+          3.28,
+          3.11,
+          2.68,
+          2.52
+        ],
+        "warmup_p99": [
+          6.21,
+          5.84,
+          5.98,
+          4.82,
+          4.71,
+          4.76,
+          9.99,
+          5.27,
+          8.9,
+          6.47,
+          5.6,
+          4.98
+        ]
+      },
+      "w3": {
+        "p99_ms": 5.06,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 395.4,
+        "p95_ms": 476.9,
+        "mem_peak_mib": 123.5,
+        "cpu_avg": 95.1,
+        "gc_pause_ms": 60.69
+      },
+      "w5": {
+        "msgs_per_sec": 141485.2,
+        "drain_seconds": 2.692,
+        "processed": 400000,
+        "mem_peak_mib": 54.3,
+        "cpu_avg": 94.52
+      }
+    },
+    "rust-service": {
+      "cold_start_ms": 475.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.82,
+        "p50": 2.39,
+        "p95": 3.25,
+        "p99": 4.54,
+        "p999": 8.22,
+        "p99_spread": [
+          4.51,
+          4.95
+        ],
+        "errors": 0,
+        "cpu_avg": 7.41,
+        "mem_avg_mib": 21.59,
+        "mem_peak_mib": 22.1,
+        "gc_pause_ms": 0.0
+      },
+      "w2": {
+        "warmup_p50": [
+          2.66,
+          2.6,
+          2.51,
+          2.5,
+          2.51,
+          2.54,
+          2.59,
+          2.74,
+          2.58,
+          2.44,
+          2.29,
+          2.37
+        ],
+        "warmup_p99": [
+          5.41,
+          5.24,
+          4.84,
+          4.48,
+          4.83,
+          4.51,
+          4.49,
+          4.96,
+          4.8,
+          4.68,
+          3.6,
+          3.96
+        ]
+      },
+      "w3": {
+        "p99_ms": 4.59,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 179.6,
+        "p95_ms": 322.8,
+        "mem_peak_mib": 44.57,
+        "cpu_avg": 82.46,
+        "gc_pause_ms": 0.0
+      },
+      "w5": {
+        "msgs_per_sec": 88485.53,
+        "drain_seconds": 2.906,
+        "processed": 400000,
+        "mem_peak_mib": 55.23,
+        "cpu_avg": 40.98
+      }
+    }
+  },
+  "2g_2vcpu": {
+    "java-8-spring": {
+      "cold_start_ms": 4021.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.76,
+        "p50": 2.2,
+        "p95": 2.95,
+        "p99": 3.69,
+        "p999": 7.43,
+        "p99_spread": [
+          3.5,
+          3.99
+        ],
+        "errors": 0,
+        "cpu_avg": 11.75,
+        "mem_avg_mib": 474.88,
+        "mem_peak_mib": 477.8,
+        "gc_pause_ms": 168.0
+      },
+      "w2": {
+        "warmup_p50": [
+          4.01,
+          2.89,
+          2.52,
+          2.37,
+          2.36,
+          2.32,
+          2.3,
+          2.22,
+          2.22,
+          2.24,
+          2.22,
+          2.19
+        ],
+        "warmup_p99": [
+          748.96,
+          5.26,
+          3.97,
+          5.52,
+          3.76,
+          5.32,
+          3.89,
+          3.19,
+          3.65,
+          3.47,
+          3.43,
+          4.08
+        ]
+      },
+      "w3": {
+        "p99_ms": 3.17,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 277.7,
+        "p95_ms": 651.9,
+        "mem_peak_mib": 1527.81,
+        "cpu_avg": 169.09,
+        "gc_pause_ms": 1143.0
+      },
+      "w5": {
+        "msgs_per_sec": 208699.18,
+        "drain_seconds": 2.036,
+        "processed": 400000,
+        "mem_peak_mib": 288.5,
+        "cpu_avg": 199.66
+      }
+    },
+    "java-21-spring": {
+      "cold_start_ms": 6250.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.65,
+        "p50": 3.59,
+        "p95": 5.22,
+        "p99": 6.8,
+        "p999": 13.77,
+        "p99_spread": [
+          5.6,
+          7.58
+        ],
+        "errors": 0,
+        "cpu_avg": 16.94,
+        "mem_avg_mib": 683.61,
+        "mem_peak_mib": 684.2,
+        "gc_pause_ms": 0.0
+      },
+      "w2": {
+        "warmup_p50": [
+          8.71,
+          4.32,
+          3.57,
+          3.29,
+          3.18,
+          3.15,
+          3.05,
+          3.12,
+          3.09,
+          2.98,
+          3.03,
+          2.96
+        ],
+        "warmup_p99": [
+          619.57,
+          11.27,
+          8.35,
+          8.26,
+          5.9,
+          6.72,
+          5.5,
+          6.62,
+          5.88,
+          6.89,
+          5.71,
+          4.91
+        ]
+      },
+      "w3": {
+        "p99_ms": 5.4,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 242.9,
+        "p95_ms": 842.0,
+        "mem_peak_mib": 1721.34,
+        "cpu_avg": 175.93,
+        "gc_pause_ms": 0.0
+      },
+      "w5": {
+        "msgs_per_sec": 174239.05,
+        "drain_seconds": 3.412,
+        "processed": 400000,
+        "mem_peak_mib": 557.8,
+        "cpu_avg": 199.72
+      }
+    },
+    "java-25-spring": {
+      "cold_start_ms": 2668.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.83,
+        "p50": 1.58,
+        "p95": 2.15,
+        "p99": 4.44,
+        "p999": 9.78,
+        "p99_spread": [
+          3.17,
+          4.89
+        ],
+        "errors": 0,
+        "cpu_avg": 10.28,
+        "mem_avg_mib": 644.9,
+        "mem_peak_mib": 645.3,
+        "gc_pause_ms": 0.0
+      },
+      "w2": {
+        "warmup_p50": [
+          3.34,
+          2.29,
+          2.02,
+          1.94,
+          1.87,
+          1.87,
+          1.81,
+          1.77,
+          1.77,
+          1.77,
+          1.76,
+          1.74
+        ],
+        "warmup_p99": [
+          352.05,
+          4.9,
+          4.68,
+          5.0,
+          3.61,
+          3.12,
+          5.84,
+          3.06,
+          4.52,
+          3.97,
+          2.97,
+          7.05
+        ]
+      },
+      "w3": {
+        "p99_ms": 2.47,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 123.7,
+        "p95_ms": 316.2,
+        "mem_peak_mib": 1025.02,
+        "cpu_avg": 178.56,
+        "gc_pause_ms": 1.0
+      },
+      "w5": {
+        "msgs_per_sec": 265301.62,
+        "drain_seconds": 2.006,
+        "processed": 400000,
+        "mem_peak_mib": 520.5,
+        "cpu_avg": 202.66
+      }
+    },
+    "go-service": {
+      "cold_start_ms": 472.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.79,
+        "p50": 2.66,
+        "p95": 3.63,
+        "p99": 5.45,
+        "p999": 9.8,
+        "p99_spread": [
+          5.12,
+          5.54
+        ],
+        "errors": 0,
+        "cpu_avg": 15.69,
+        "mem_avg_mib": 33.57,
+        "mem_peak_mib": 34.01,
+        "gc_pause_ms": 1.79
+      },
+      "w2": {
+        "warmup_p50": [
+          2.57,
+          2.6,
+          2.61,
+          2.62,
+          2.54,
+          2.53,
+          2.52,
+          2.66,
+          2.59,
+          2.56,
+          2.51,
+          2.52
+        ],
+        "warmup_p99": [
+          4.84,
+          4.92,
+          5.23,
+          4.1,
+          4.62,
+          5.11,
+          5.09,
+          7.8,
+          5.31,
+          5.03,
+          3.99,
+          4.28
+        ]
+      },
+      "w3": {
+        "p99_ms": 5.5,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 197.8,
+        "p95_ms": 228.7,
+        "mem_peak_mib": 122.8,
+        "cpu_avg": 168.77,
+        "gc_pause_ms": 12.06
+      },
+      "w5": {
+        "msgs_per_sec": 161463.48,
+        "drain_seconds": 2.25,
+        "processed": 400000,
+        "mem_peak_mib": 54.21,
+        "cpu_avg": 110.01
+      }
+    },
+    "rust-service": {
+      "cold_start_ms": 464.0,
+      "w1": {
+        "runs": 3,
+        "rps": 106.82,
+        "p50": 2.48,
+        "p95": 3.29,
+        "p99": 4.77,
+        "p999": 8.59,
+        "p99_spread": [
+          4.64,
+          4.92
+        ],
+        "errors": 0,
+        "cpu_avg": 8.19,
+        "mem_avg_mib": 22.15,
+        "mem_peak_mib": 22.59,
+        "gc_pause_ms": 0.0
+      },
+      "w2": {
+        "warmup_p50": [
+          2.26,
+          2.35,
+          2.5,
+          2.42,
+          2.48,
+          2.54,
+          2.59,
+          2.42,
+          2.61,
+          2.49,
+          2.41,
+          2.45
+        ],
+        "warmup_p99": [
+          4.9,
+          3.73,
+          4.52,
+          5.95,
+          4.55,
+          4.53,
+          4.51,
+          4.83,
+          5.24,
+          4.3,
+          4.87,
+          4.15
+        ]
+      },
+      "w3": {
+        "p99_ms": 4.05,
+        "deadlock_or_5xx": 0
+      },
+      "w4": {
+        "med_ms": 124.4,
+        "p95_ms": 317.7,
+        "mem_peak_mib": 54.27,
+        "cpu_avg": 113.82,
+        "gc_pause_ms": 0.0
+      },
+      "w5": {
+        "msgs_per_sec": 116222.28,
+        "drain_seconds": 3.306,
+        "processed": 400000,
+        "mem_peak_mib": 55.7,
+        "cpu_avg": 43.69
+      }
+    }
+  },
+  "finops": {
+    "java-8-spring": {
+      "tasks": 2,
+      "task_spec": "1.0 vCPU / 3.0 GB",
+      "total_vcpu": 2.0,
+      "total_gb": 6.0,
+      "monthly_usd": 78.57,
+      "rps_per_vcpu": 590.6
+    },
+    "java-21-spring": {
+      "tasks": 3,
+      "task_spec": "1.0 vCPU / 3.0 GB",
+      "total_vcpu": 3.0,
+      "total_gb": 9.0,
+      "monthly_usd": 117.85,
+      "rps_per_vcpu": 409.2
+    },
+    "java-25-spring": {
+      "tasks": 2,
+      "task_spec": "1.0 vCPU / 2.0 GB",
+      "total_vcpu": 2.0,
+      "total_gb": 4.0,
+      "monthly_usd": 72.08,
+      "rps_per_vcpu": 675.5
+    },
+    "go-service": {
+      "tasks": 11,
+      "task_spec": "0.25 vCPU / 0.5 GB",
+      "total_vcpu": 2.75,
+      "total_gb": 5.5,
+      "monthly_usd": 99.11,
+      "rps_per_vcpu": 442.4
+    },
+    "rust-service": {
+      "tasks": 6,
+      "task_spec": "0.25 vCPU / 0.5 GB",
+      "total_vcpu": 1.5,
+      "total_gb": 3.0,
+      "monthly_usd": 54.06,
+      "rps_per_vcpu": 847.8
+    }
+  }
+}

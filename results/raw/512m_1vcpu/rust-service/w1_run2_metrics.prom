@@ -1,0 +1,96 @@
+# HELP clearing_messages_processed_total Total number of async Redpanda clearing messages processed
+# TYPE clearing_messages_processed_total counter
+clearing_messages_processed_total 0
+# HELP http_request_duration_seconds HTTP request latency in seconds
+# TYPE http_request_duration_seconds histogram
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.0005"} 0
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.001"} 2321
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.0025"} 3702
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.005"} 3721
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.01"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.025"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.05"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.1"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.25"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="0.5"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="1"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="2.5"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="5"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/api/v1/accounts/{id}/statement",le="+Inf"} 3722
+http_request_duration_seconds_sum{method="GET",path="/api/v1/accounts/{id}/statement"} 4.093261029999999
+http_request_duration_seconds_count{method="GET",path="/api/v1/accounts/{id}/statement"} 3722
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.0005"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.001"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.0025"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.005"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.01"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.025"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.05"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.1"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.25"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="0.5"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="1"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="2.5"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="5"} 1
+http_request_duration_seconds_bucket{method="GET",path="/health",le="+Inf"} 1
+http_request_duration_seconds_sum{method="GET",path="/health"} 0.000008827
+http_request_duration_seconds_count{method="GET",path="/health"} 1
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.0005"} 0
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.001"} 267
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.0025"} 275
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.005"} 279
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.01"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.025"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.05"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.1"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.25"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="0.5"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="1"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="2.5"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="5"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/accounts",le="+Inf"} 280
+http_request_duration_seconds_sum{method="POST",path="/api/v1/accounts"} 0.20858327299999982
+http_request_duration_seconds_count{method="POST",path="/api/v1/accounts"} 280
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.0005"} 0
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.001"} 0
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.0025"} 11915
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.005"} 14795
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.01"} 14872
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.025"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.05"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.1"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.25"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="0.5"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="1"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="2.5"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="5"} 14883
+http_request_duration_seconds_bucket{method="POST",path="/api/v1/transfers",le="+Inf"} 14883
+http_request_duration_seconds_sum{method="POST",path="/api/v1/transfers"} 35.167311408000096
+http_request_duration_seconds_count{method="POST",path="/api/v1/transfers"} 14883
+# HELP http_requests_total Total number of HTTP requests
+# TYPE http_requests_total counter
+http_requests_total{method="GET",path="/api/v1/accounts/{id}/statement",status="200"} 3722
+http_requests_total{method="GET",path="/health",status="200"} 1
+http_requests_total{method="POST",path="/api/v1/accounts",status="201"} 280
+http_requests_total{method="POST",path="/api/v1/transfers",status="201"} 14883
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 13
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 65536
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 29
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 27955200
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1797020839
+# HELP process_threads Number of OS threads in the process.
+# TYPE process_threads gauge
+process_threads 6
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 439922688

@@ -1,0 +1,729 @@
+{
+  "metrics": {
+    "warmup_bucket_50s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 2.605793579999999,
+        "med": 2.466167,
+        "p(95)": 3.08677135,
+        "p(99)": 5.272744749999998,
+        "p(99.9)": 17.297523996000358,
+        "max": 22.674746
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 0.12834392000000358,
+        "p(99.9)": 0.3606016480000063,
+        "max": 0.788024,
+        "avg": 0.04348999147014557,
+        "med": 0.039651,
+        "p(95)": 0.05970169999999996
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 98.9399359739807,
+        "count": 5979
+      }
+    },
+    "warmup_bucket_30s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 3.0460212,
+        "med": 2.6254465,
+        "p(95)": 3.553640699999999,
+        "p(99)": 12.704832969999995,
+        "p(99.9)": 49.096995695000196,
+        "max": 52.010255
+      }
+    },
+    "warmup_bucket_25s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 14.362795269999989,
+        "p(99.9)": 24.77925709400029,
+        "max": 29.153538,
+        "avg": 2.969362820000003,
+        "med": 2.6770605,
+        "p(95)": 3.6443261499999995
+      }
+    },
+    "http_req_tls_handshaking": {
+      "values": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "p(99.9)": 0,
+        "max": 0,
+        "avg": 0,
+        "med": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 70.08706531443403,
+        "med": 2.670108,
+        "p(95)": 554.8731595999946,
+        "p(99)": 1514.7974230600034,
+        "p(99.9)": 2376.332119612006,
+        "max": 2845.677465
+      }
+    },
+    "warmup_bucket_15s_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 3.065819183999998,
+        "med": 2.69947,
+        "p(95)": 3.8007065999999967,
+        "p(99)": 16.90045448,
+        "p(99.9)": 23.231496627000226,
+        "max": 26.632245
+      },
+      "type": "trend"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99.9)": 2376.332119612006,
+        "max": 2845.677465,
+        "avg": 70.08706531443403,
+        "med": 2.670108,
+        "p(95)": 554.8731595999946,
+        "p(99)": 1514.7974230600034
+      }
+    },
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "max": 6.025726,
+        "avg": 0.010880111891620706,
+        "med": 0.004568,
+        "p(95)": 0.007921199999999993,
+        "p(99)": 0.17086608,
+        "p(99.9)": 0.633877094000007
+      },
+      "type": "trend"
+    },
+    "warmup_bucket_10s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 2.772298,
+        "p(95)": 3.7363112499999995,
+        "p(99)": 12.56900540999999,
+        "p(99.9)": 19.231163090000056,
+        "max": 20.049568,
+        "avg": 3.0468968139999997
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5939,
+        "rate": 98.27801969384033
+      }
+    },
+    "warmup_bucket_05s_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 11.843796507999992,
+        "med": 3.5930615,
+        "p(95)": 54.512015699999985,
+        "p(99)": 69.57438445999998,
+        "p(99.9)": 88.23850942800001,
+        "max": 88.366966
+      },
+      "type": "trend"
+    },
+    "http_req_connecting": {
+      "values": {
+        "avg": 0.005026002676032782,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0.12293636000000012,
+        "p(99.9)": 0.5508627580000329,
+        "max": 5.985365
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "warmup_bucket_20s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 2.648523,
+        "p(95)": 3.3684955999999993,
+        "p(99)": 4.165505829999994,
+        "p(99.9)": 14.427074241000188,
+        "max": 17.269249,
+        "avg": 2.758796653999999
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 5979
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 2846.079799,
+        "avg": 70.65333172907867,
+        "med": 2.824164,
+        "p(95)": 566.4705520999993,
+        "p(99)": 1520.4809027799986,
+        "p(99.9)": 2377.0077542360054
+      }
+    },
+    "warmup_bucket_40s_ms": {
+      "contains": "time",
+      "values": {
+        "avg": 2.8134847540000023,
+        "med": 2.6217725,
+        "p(95)": 3.271666049999996,
+        "p(99)": 7.133072169999974,
+        "p(99.9)": 24.272873622000258,
+        "max": 28.147919
+      },
+      "type": "trend"
+    },
+    "dropped_iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 62,
+        "rate": 1.025970234217562
+      }
+    },
+    "warmup_bucket_35s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 2.7250179820000002,
+        "med": 2.583602,
+        "p(95)": 3.9709575999999935,
+        "p(99)": 4.84495047,
+        "p(99.9)": 8.68446953300014,
+        "max": 10.771304
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 3454905,
+        "rate": 57171.44664595848
+      }
+    },
+    "warmup_bucket_55s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 5.447842,
+        "p(99.9)": 9.731403000000016,
+        "max": 9.865061,
+        "avg": 2.627722351297406,
+        "med": 2.507485,
+        "p(95)": 3.294091
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 0.048920380000000006,
+        "p(99.9)": 0.08585859000000831,
+        "max": 0.21109,
+        "avg": 0.01643562719518315,
+        "med": 0.014971,
+        "p(95)": 0.02569029999999991
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 122,
+        "min": 60,
+        "max": 122
+      }
+    },
+    "data_sent": {
+      "values": {
+        "count": 2187888,
+        "rate": 36204.96715809344
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "warmup_bucket_45s_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 2.477212,
+        "p(95)": 3.16202835,
+        "p(99)": 3.90285884,
+        "p(99.9)": 12.01749363500004,
+        "max": 12.615363,
+        "avg": 2.5726040059999984
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 5939,
+        "fails": 0
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99.9)": 2376.2242233020056,
+        "max": 2845.605979,
+        "avg": 70.02713969576841,
+        "med": 2.612665,
+        "p(95)": 554.8189159999945,
+        "p(99)": 1514.7223752000034
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 119,
+        "value": 1,
+        "min": 0
+      }
+    },
+    "warmup_bucket_00s_ms": {
+      "contains": "time",
+      "values": {
+        "p(99.9)": 2843.98629685,
+        "max": 2845.677465,
+        "avg": 910.0209520159808,
+        "med": 832.834494,
+        "p(95)": 2148.513505,
+        "p(99)": 2471.9681295699993
+      },
+      "type": "trend"
+    }
+  },
+  "setup_data": {
+    "accounts": [
+      {
+        "owner_name": "Payday Account 0",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.284Z",
+        "currency": "USD",
+        "iban": "US009ACDC6DD81FF44CD9C75",
+        "id": "9acdc6dd-81ff-44cd-9c75-bafbe865e3a3"
+      },
+      {
+        "owner_name": "Payday Account 1",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.299Z",
+        "currency": "EUR",
+        "iban": "DE00A73A43BCF35446488E6D",
+        "id": "a73a43bc-f354-4648-8e6d-f78140f7acd2"
+      },
+      {
+        "owner_name": "Payday Account 2",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.304Z",
+        "currency": "GBP",
+        "iban": "GB00DE4F0C1133924CF18D89",
+        "id": "de4f0c11-3392-4cf1-8d89-4503afae1944"
+      },
+      {
+        "owner_name": "Payday Account 3",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.307Z",
+        "currency": "TRY",
+        "iban": "TR006A7E3FFCD14E4296AB3D",
+        "id": "6a7e3ffc-d14e-4296-ab3d-a179c48fa008"
+      },
+      {
+        "id": "8c687fdd-2804-48d6-a0e4-5357662fc5d4",
+        "owner_name": "Payday Account 4",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.311Z",
+        "currency": "USD",
+        "iban": "US008C687FDD280448D6A0E4"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.314Z",
+        "currency": "EUR",
+        "iban": "DE002E43569BF8374C3D833E",
+        "id": "2e43569b-f837-4c3d-833e-e89fa26adf3e",
+        "owner_name": "Payday Account 5"
+      },
+      {
+        "iban": "GB005E33D83ADD8141CB945C",
+        "id": "5e33d83a-dd81-41cb-945c-13aa9ae5ea8b",
+        "owner_name": "Payday Account 6",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.317Z",
+        "currency": "GBP"
+      },
+      {
+        "currency": "TRY",
+        "iban": "TR005AE62EBF7A814231AD6D",
+        "id": "5ae62ebf-7a81-4231-ad6d-b3c66ba96ceb",
+        "owner_name": "Payday Account 7",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.32Z"
+      },
+      {
+        "iban": "US0009AA4C354D8F42DD9E23",
+        "id": "09aa4c35-4d8f-42dd-9e23-388c0682fab2",
+        "owner_name": "Payday Account 8",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.374Z",
+        "currency": "USD"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE00B9EF0CA103B346FEBB50",
+        "id": "b9ef0ca1-03b3-46fe-bb50-5f57b2257b04",
+        "owner_name": "Payday Account 9",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.379Z"
+      },
+      {
+        "iban": "GB0008487B210C6C4E9B8E04",
+        "id": "08487b21-0c6c-4e9b-8e04-0d6a5beaea6c",
+        "owner_name": "Payday Account 10",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.382Z",
+        "currency": "GBP"
+      },
+      {
+        "owner_name": "Payday Account 11",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.386Z",
+        "currency": "TRY",
+        "iban": "TR005740FB14FE9C4A30812D",
+        "id": "5740fb14-fe9c-4a30-812d-126d6f763ea0"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.389Z",
+        "currency": "USD",
+        "iban": "US008ADA890498844E79A97C",
+        "id": "8ada8904-9884-4e79-a97c-6cb2f1f92d39",
+        "owner_name": "Payday Account 12"
+      },
+      {
+        "iban": "DE00BC012F4D4BF14DD08927",
+        "id": "bc012f4d-4bf1-4dd0-8927-0c3695847951",
+        "owner_name": "Payday Account 13",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.392Z",
+        "currency": "EUR"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.394Z",
+        "currency": "GBP",
+        "iban": "GB00E7BD21C3577E4B35987B",
+        "id": "e7bd21c3-577e-4b35-987b-9afe5cadcabb",
+        "owner_name": "Payday Account 14"
+      },
+      {
+        "id": "61bb8c50-9a87-40f6-ba9e-245506341ef0",
+        "owner_name": "Payday Account 15",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.398Z",
+        "currency": "TRY",
+        "iban": "TR0061BB8C509A8740F6BA9E"
+      },
+      {
+        "currency": "USD",
+        "iban": "US00F5614D58D8534CE6B6BA",
+        "id": "f5614d58-d853-4ce6-b6ba-c475a63ce13d",
+        "owner_name": "Payday Account 16",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.401Z"
+      },
+      {
+        "iban": "DE00D10FC0754E7644E5A7FB",
+        "id": "d10fc075-4e76-44e5-a7fb-3c25ae727c00",
+        "owner_name": "Payday Account 17",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.404Z",
+        "currency": "EUR"
+      },
+      {
+        "id": "37d1640b-1d5c-4e97-9f69-6c95f2317c9c",
+        "owner_name": "Payday Account 18",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.407Z",
+        "currency": "GBP",
+        "iban": "GB0037D1640B1D5C4E979F69"
+      },
+      {
+        "owner_name": "Payday Account 19",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.41Z",
+        "currency": "TRY",
+        "iban": "TR00461812E00F3145BFA133",
+        "id": "461812e0-0f31-45bf-a133-f82998baaa3f"
+      },
+      {
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.413Z",
+        "currency": "USD",
+        "iban": "US003F2F820873934523ABA4",
+        "id": "3f2f8208-7393-4523-aba4-6a295be004f0",
+        "owner_name": "Payday Account 20",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "created_at": "2026-12-11T20:26:40.416Z",
+        "currency": "EUR",
+        "iban": "DE004A215F8EF0E0461184DC",
+        "id": "4a215f8e-f0e0-4611-84dc-09c8b8bdc97b",
+        "owner_name": "Payday Account 21",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00"
+      },
+      {
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.418Z",
+        "currency": "GBP",
+        "iban": "GB006A0616D2B0E348148228",
+        "id": "6a0616d2-b0e3-4814-8228-d85caa1349e8",
+        "owner_name": "Payday Account 22",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "iban": "TR00715C9E715D234BA593A6",
+        "id": "715c9e71-5d23-4ba5-93a6-8ac444b5b389",
+        "owner_name": "Payday Account 23",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.42Z",
+        "currency": "TRY"
+      },
+      {
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.476Z",
+        "currency": "USD",
+        "iban": "US00B8DC21EEA4A74E13B16A",
+        "id": "b8dc21ee-a4a7-4e13-b16a-fcb644efc4dc",
+        "owner_name": "Payday Account 24",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.48Z",
+        "currency": "EUR",
+        "iban": "DE0060F6D5439DAE486EB8BB",
+        "id": "60f6d543-9dae-486e-b8bb-a4d70edb359c",
+        "owner_name": "Payday Account 25",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.483Z",
+        "currency": "GBP",
+        "iban": "GB00F14F1E20C3B34EADB364",
+        "id": "f14f1e20-c3b3-4ead-b364-d23adbeeaed3",
+        "owner_name": "Payday Account 26"
+      },
+      {
+        "currency": "TRY",
+        "iban": "TR003FF3514056E04839B0DA",
+        "id": "3ff35140-56e0-4839-b0da-9c68a0cf7cde",
+        "owner_name": "Payday Account 27",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.486Z"
+      },
+      {
+        "created_at": "2026-12-11T20:26:40.489Z",
+        "currency": "USD",
+        "iban": "US00D4EE3DF2353B4B13B33B",
+        "id": "d4ee3df2-353b-4b13-b33b-e0fa130ac437",
+        "owner_name": "Payday Account 28",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00"
+      },
+      {
+        "iban": "DE004C14A17C20B04BB3BA29",
+        "id": "4c14a17c-20b0-4bb3-ba29-2a7452b5054c",
+        "owner_name": "Payday Account 29",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.492Z",
+        "currency": "EUR"
+      },
+      {
+        "id": "868136c9-6f76-4a02-9e97-5adec2676d80",
+        "owner_name": "Payday Account 30",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.495Z",
+        "currency": "GBP",
+        "iban": "GB00868136C96F764A029E97"
+      },
+      {
+        "created_at": "2026-12-11T20:26:40.498Z",
+        "currency": "TRY",
+        "iban": "TR0004707CC8F27D4010A8BF",
+        "id": "04707cc8-f27d-4010-a8bf-7f39e3d2fb24",
+        "owner_name": "Payday Account 31",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00"
+      },
+      {
+        "owner_name": "Payday Account 32",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.5Z",
+        "currency": "USD",
+        "iban": "US00F88CDC4F8CA4453DB80C",
+        "id": "f88cdc4f-8ca4-453d-b80c-fcc4bcc03345"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.503Z",
+        "currency": "EUR",
+        "iban": "DE00E4AEB40D597040818377",
+        "id": "e4aeb40d-5970-4081-8377-1b252aa1aa4d",
+        "owner_name": "Payday Account 33"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.506Z",
+        "currency": "GBP",
+        "iban": "GB00E0CC7CC162FF41698934",
+        "id": "e0cc7cc1-62ff-4169-8934-c6e39abfe8fa",
+        "owner_name": "Payday Account 34"
+      },
+      {
+        "iban": "TR004E86F887946D4DFBA2B7",
+        "id": "4e86f887-946d-4dfb-a2b7-7e40ee40405f",
+        "owner_name": "Payday Account 35",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.508Z",
+        "currency": "TRY"
+      },
+      {
+        "id": "8557b890-d7af-419b-9261-02cacc7cf91c",
+        "owner_name": "Payday Account 36",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.51Z",
+        "currency": "USD",
+        "iban": "US008557B890D7AF419B9261"
+      },
+      {
+        "currency": "EUR",
+        "iban": "DE000556081DA1024ACABCDB",
+        "id": "0556081d-a102-4aca-bcdb-128dbdc43af9",
+        "owner_name": "Payday Account 37",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.512Z"
+      },
+      {
+        "iban": "GB005F6CA573D6B140FDBFFA",
+        "id": "5f6ca573-d6b1-40fd-bffa-956aa457d144",
+        "owner_name": "Payday Account 38",
+        "risk_tier": "STANDARD",
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.515Z",
+        "currency": "GBP"
+      },
+      {
+        "balance": "10000000.00",
+        "created_at": "2026-12-11T20:26:40.574Z",
+        "currency": "TRY",
+        "iban": "TR00E4286F635BC94115AFD1",
+        "id": "e4286f63-5bc9-4115-afd1-e312492e03d7",
+        "owner_name": "Payday Account 39",
+        "risk_tier": "STANDARD"
+      }
+    ],
+    "startMs": 1797020800577
+  },
+  "root_group": {
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+        {
+          "name": "burst transfer 201",
+          "path": "::burst transfer 201",
+          "id": "4cf9e586f43c0346dbc7b2366d2e5b57",
+          "passes": 5939,
+          "fails": 0
+        }
+      ],
+    "name": "",
+    "path": ""
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)",
+      "p(99)",
+      "p(99.9)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 60430.603084,
+    "isStdOutTTY": false
+  }
+}
