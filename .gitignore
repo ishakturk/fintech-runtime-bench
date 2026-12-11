@@ -1,0 +1,38 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.iml
+
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+*.jar
+*.war
+*.class
+*.aot
+*.jsa
+
+# Go
+/services/go-service/bin/
+*.test
+*.out
+
+# Rust
+/services/rust-service/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local env & transient benchmark artifacts
+.env
+.env.local
+*.log
+results/tmp/
