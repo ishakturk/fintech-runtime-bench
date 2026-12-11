@@ -132,8 +132,7 @@ for stack in ${STACKS}; do
   docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" build "${stack}"
   t1=$(date +%s)
   build_sec=$(( t1 - t0 ))
-  img_id=$(docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" images -q "${stack}" | head -n 1)
-  img_bytes=$(docker image inspect "${img_id}" --format "{{.Size}}")
+  img_bytes=$(docker image inspect "fintech-runtime-bench-${stack}:latest" --format "{{.Size}}")
   img_mb=$(python3 -c "print(round(${img_bytes}/(1024*1024), 2))")
   loc=$(find "${REPO_ROOT}/services/${stack}" -type f \( -name '*.java' -o -name '*.go' -o -name '*.rs' \) -exec cat {} + | wc -l)
 
@@ -141,7 +140,9 @@ for stack in ${STACKS}; do
   reset_state
   SERVICE_CPUS=1.0 SERVICE_MEM=256m APP_MODE=api RISK_VELOCITY_LIMIT=1000000 \
     docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" up -d --force-recreate --no-deps "${stack}"
-  survive_ms=$(wait_healthy 45 || echo "-1")
+  survive_ms=$(wait_healthy 45 || true)
+  survive_ms=$(echo "${survive_ms}" | tail -n 1 | tr -d '[:space:]')
+  [ -z "${survive_ms}" ] && survive_ms="-1"
   survived="false"
   [ "${survive_ms}" != "-1" ] && survived="true"
   docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" rm -sf "${stack}" >/dev/null
@@ -166,7 +167,7 @@ for stack in ${STACKS}; do
       docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" rm -sf "${stack}" >/dev/null
       c0=$(date +%s%3N)
       docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" up -d --no-deps "${stack}" >/dev/null
-      wait_healthy 60 >/dev/null
+      wait_healthy 60 >/dev/null || true
       c1=$(date +%s%3N)
       cs_vals+=($(( c1 - c0 )))
     done
