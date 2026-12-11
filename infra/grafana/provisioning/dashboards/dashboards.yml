@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: "FinTech Benchmark Dashboards"
+    orgId: 1
+    folder: "FinTech Runtime Bench"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
