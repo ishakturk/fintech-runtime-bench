@@ -76,7 +76,7 @@ mp = parts[2].replace("%","").strip()
 print(f"{ts},{cpu},{mib(u)},{mib(l)},{mp}")
 ' "${ts}" "${line}" >> "${out_csv}" 2>/dev/null || true
       fi
-      sleep 1
+      sleep 0.5
     done
   ) </dev/null >/dev/null 2>&1 &
   SAMPLER_PID=$!
@@ -171,9 +171,9 @@ for stack in ${STACKS}; do
 
   for budget in ${PROFILES}; do
     if [ "${budget}" = "512m_1vcpu" ]; then
-      export SERVICE_CPUS="1.0" SERVICE_MEM="512m"
+      export SERVICE_CPUS="1.0" SERVICE_MEM="512m" JVM_MAX_RAM_PCT="55.0"
     else
-      export SERVICE_CPUS="2.0" SERVICE_MEM="2g"
+      export SERVICE_CPUS="2.0" SERVICE_MEM="2g" JVM_MAX_RAM_PCT="70.0"
     fi
     export APP_MODE="api" RISK_VELOCITY_LIMIT="1000000"
     out_dir="${RESULTS_ROOT}/${budget}/${stack}"
@@ -222,12 +222,12 @@ for stack in ${STACKS}; do
       grafana/k6:0.55.0 run /scripts/w3_hot_account_contention.js || true
     stop_sampler
 
-    log "--- [${budget}] ${stack}: W4 EOD Reconciliation (100k rows) ---"
+    log "--- [${budget}] ${stack}: W4 EOD Reconciliation (100k rows, 25 iterations) ---"
     reset_state
     docker run --rm --network frb-net frb-bench-tools seed_ledger.py --dsn postgresql://fintech:fintech@postgres:5432/fintech --transfers 33500
     start_sampler "${container}" "${out_dir}/w4_stats.csv"
     docker run --rm --network frb-net -v "${REPO_ROOT}/benchmarks/k6:/scripts:ro" -v "${out_dir}:/results" \
-      -e SERVICE_URL=http://payment-service:8080 -e MAX_ENTRIES=100000 -e ITERATIONS=8 -e SUMMARY_OUT=/results/w4_summary.json \
+      -e SERVICE_URL=http://payment-service:8080 -e MAX_ENTRIES=100000 -e ITERATIONS=25 -e SUMMARY_OUT=/results/w4_summary.json \
       grafana/k6:0.55.0 run /scripts/w4_eod_reconciliation.js || true
     stop_sampler
     curl -sf http://127.0.0.1:8080/metrics > "${out_dir}/w4_metrics.prom" || true
@@ -235,7 +235,9 @@ for stack in ${STACKS}; do
     log "--- [${budget}] ${stack}: W5 Redpanda Async Clearing Drain (${W5_MESSAGES} msgs) ---"
     docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" rm -sf "${stack}" >/dev/null
     docker exec frb-redpanda rpk topic delete payments.clearing.in --brokers redpanda:9092 >/dev/null 2>&1 || true
+    sleep 1
     docker exec frb-redpanda rpk topic create payments.clearing.in --brokers redpanda:9092 --partitions 6 --replicas 1 >/dev/null
+    sleep 2
     docker run --rm --network frb-net frb-bench-tools w5_kafka_drain.py --seed --brokers redpanda:9092 --count "${W5_MESSAGES}"
 
     APP_MODE=consumer KAFKA_GROUP_ID="clearing-${stack}-${budget}-$(date +%s)" \

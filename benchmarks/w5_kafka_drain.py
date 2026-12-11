@@ -31,13 +31,27 @@ COUNTERPARTIES = [
 
 
 def seed_topic(brokers: str, topic: str, count: int) -> dict:
+    # Ensure topic partition leaders are fully elected after recreation
+    time.sleep(2.0)
     producer = KafkaProducer(
         bootstrap_servers=brokers.split(","),
-        acks=1,
+        acks="all",
+        retries=5,
         linger_ms=20,
         batch_size=131072,
     )
     t0 = time.perf_counter()
+    delivered = 0
+    errors = 0
+
+    def on_ok(_meta):
+        nonlocal delivered
+        delivered += 1
+
+    def on_err(_exc):
+        nonlocal errors
+        errors += 1
+
     for i in range(count):
         src = CURRENCIES[i % 4]
         dst = CURRENCIES[(i + 1) % 4] if i % 3 == 0 else src
@@ -49,13 +63,15 @@ def seed_topic(brokers: str, topic: str, count: int) -> dict:
             "counterparty_name": COUNTERPARTIES[i % len(COUNTERPARTIES)],
             "iban": f"XX99SANC{i:010d}" if i % 50 == 0 else f"US42BANK{i:010d}",
         }
-        producer.send(topic, value=json.dumps(payload).encode("utf-8"))
+        producer.send(topic, value=json.dumps(payload).encode("utf-8")).add_callback(on_ok).add_errback(on_err)
         if (i + 1) % 50000 == 0:
             producer.flush()
     producer.flush()
     producer.close()
+    if errors > 0 or delivered != count:
+        raise RuntimeError(f"Kafka seed incomplete: delivered={delivered}, errors={errors}, expected={count}")
     elapsed = time.perf_counter() - t0
-    result = {"seeded": count, "seed_seconds": round(elapsed, 3)}
+    result = {"seeded": delivered, "seed_seconds": round(elapsed, 3)}
     print(json.dumps(result))
     return result
 

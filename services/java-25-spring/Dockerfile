@@ -36,4 +36,6 @@ RUN java \
 
 EXPOSE 8080
 
-ENTRYPOINT ["/bin/sh", "-c", "AOT_OPT=''; if [ -f /app/app.aot ]; then AOT_OPT='-XX:AOTCache=/app/app.aot'; fi; exec java -XX:MaxRAMPercentage=75.0 -XX:+UseZGC -XX:+UseCompactObjectHeaders $AOT_OPT -jar /app/application/app.jar"]
+ENV JVM_MAX_RAM_PCT="55.0"
+
+ENTRYPOINT ["/bin/sh", "-c", "AOT_OPT=''; if [ -f /app/app.aot ]; then AOT_OPT='-XX:AOTCache=/app/app.aot'; fi; exec java -XX:MaxRAMPercentage=${JVM_MAX_RAM_PCT} -XX:ReservedCodeCacheSize=48m -XX:+UseZGC -XX:+UseCompactObjectHeaders $AOT_OPT -jar /app/application/app.jar"]
