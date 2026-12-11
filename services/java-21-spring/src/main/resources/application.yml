@@ -1,0 +1,64 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: fintech-ledger-java21
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:fintech}
+    username: ${DB_USER:fintech}
+    password: ${DB_PASSWORD:fintech}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_MAX_CONNS:25}
+      minimum-idle: 5
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      pool-name: fintech-hikari
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 5s
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  lifecycle:
+    timeout-per-shutdown-phase: 15s
+
+management:
+  endpoint:
+    health:
+      enabled: false
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: prometheus
+      path-mapping:
+        prometheus: metrics
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+app:
+  runtime-name: ${RUNTIME_NAME:java-21-spring}
+  mode: ${APP_MODE:api}
+  sanctions-file: ${SANCTIONS_FILE:/data/sanctions_watchlist.csv}
+  risk-velocity-limit: ${RISK_VELOCITY_LIMIT:50}
+  outbox-enabled: ${OUTBOX_ENABLED:true}
+  kafka:
+    brokers: ${KAFKA_BROKERS:redpanda:9092}
+    group-id: ${KAFKA_GROUP_ID:clearing-worker}
+
+logging:
+  level:
+    root: INFO
+    org.apache.kafka: WARN
+    com.fintech.ledger: INFO
