@@ -1,0 +1,74 @@
+name: Run Full 5-Stack Benchmark Suite & Generate FinOps Report
+
+on:
+  workflow_dispatch:
+    inputs:
+      steady_runs:
+        description: "Number of repeated steady-state W1 runs per stack"
+        required: false
+        default: "3"
+      w1_rate:
+        description: "Open-model target arrival rate (req/s) for W1"
+        required: false
+        default: "120"
+      w5_messages:
+        description: "Number of clearing messages to drain in W5"
+        required: false
+        default: "200000"
+      commit_results:
+        description: "Commit raw results, charts, and updated README back to a PR"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  benchmark:
+    name: Execute 5-Stack Benchmark Matrix (Linux Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Full 5-Stack Benchmark Matrix (W1-W5 across 512MB & 2GB)
+        env:
+          STEADY_RUNS: ${{ github.event.inputs.steady_runs }}
+          W1_RATE: ${{ github.event.inputs.w1_rate }}
+          W5_MESSAGES: ${{ github.event.inputs.w5_messages }}
+        run: |
+          chmod +x benchmarks/run_benchmarks.sh
+          ./benchmarks/run_benchmarks.sh
+
+      - name: Generate Publication-Grade Charts & Executive FinOps Report
+        run: |
+          docker build -t frb-analyzer -f analysis/Dockerfile analysis/
+          docker run --rm -v "${{ github.workspace }}:/work" frb-analyzer
+
+      - name: Upload Benchmark Results Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fintech-benchmark-results
+          path: |
+            results/
+            docs/BENCHMARK_REPORT.md
+
+      - name: Open PR with Real Benchmark Results, Charts & Report
+        if: ${{ github.event.inputs.commit_results == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          BRANCH="bench/results-$(date +%Y%m%d-%H%M%S)"
+          git checkout -b "${BRANCH}"
+          git add results/ docs/BENCHMARK_REPORT.md README.md
+          git commit -m "bench(results): publish verified 5-stack benchmark dataset, charts, and FinOps report"
+          git push -u origin "${BRANCH}"
+          gh pr create \
+            --base main \
+            --head "${BRANCH}" \
+            --title "bench(results): verified 5-stack benchmark results, charts & FinOps report" \
+            --body "Automated execution of the full W1–W5 benchmark matrix across Java 8, Java 21, Java 25, Go 1.24, and Rust on clean Linux hardware.\n\nCloses #9"
