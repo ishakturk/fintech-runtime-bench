@@ -1,0 +1,129 @@
+name: FinTech Runtime Bench CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      service:
+        description: "Specific service to verify (or 'all')"
+        required: false
+        default: "all"
+
+jobs:
+  validate-spec:
+    name: Validate Spec, Schema & Watchlist Generator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate OpenAPI YAML and generate deterministic 50k watchlist
+        run: |
+          pip install pyyaml
+          python3 -c "import yaml; d = yaml.safe_load(open('spec/openapi.yaml')); assert d['openapi'].startswith('3.1'); print('OpenAPI valid:', d['info']['title'])"
+          python3 spec/sanctions/generate_watchlist.py --output /tmp/watchlist.csv --count 50000
+          LINES=$(wc -l < /tmp/watchlist.csv)
+          echo "Generated lines: $LINES"
+          test "$LINES" -eq 50001
+
+  detect-services:
+    name: Detect Buildable Services
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.discover.outputs.services }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Discover services to verify
+        id: discover
+        run: |
+          ALL_SERVICES="java-8-spring java-21-spring java-25-spring go-service rust-service"
+          SELECTED=""
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.service }}" != "all" ]; then
+            if [ -f "services/${{ github.event.inputs.service }}/Dockerfile" ]; then
+              SELECTED="${{ github.event.inputs.service }}"
+            fi
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+            SHARED_CHANGED=$(echo "$CHANGED" | grep -E '^(spec/|infra/|tests/|\.github/workflows/ci\.yml)' || true)
+            for svc in $ALL_SERVICES; do
+              if [ -f "services/$svc/Dockerfile" ]; then
+                if [ -n "$SHARED_CHANGED" ] || echo "$CHANGED" | grep -q "^services/$svc/"; then
+                  SELECTED="$SELECTED $svc"
+                fi
+              fi
+            done
+          else
+            for svc in $ALL_SERVICES; do
+              if [ -f "services/$svc/Dockerfile" ]; then
+                SELECTED="$SELECTED $svc"
+              fi
+            done
+          fi
+
+          JSON=$(python3 -c "import json, sys; print(json.dumps(sys.argv[1].split()))" "$SELECTED")
+          echo "services=$JSON" >> "$GITHUB_OUTPUT"
+          echo "Services selected for verification: $JSON"
+
+  verify-service:
+    name: Verify (${{ matrix.service }})
+    needs: [validate-spec, detect-services]
+    if: ${{ needs.detect-services.outputs.services != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJson(needs.detect-services.outputs.services) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Map service to Docker Compose profile
+        id: map
+        run: |
+          case "${{ matrix.service }}" in
+            java-8-spring)  echo "profile=java8"  >> "$GITHUB_OUTPUT" ;;
+            java-21-spring) echo "profile=java21" >> "$GITHUB_OUTPUT" ;;
+            java-25-spring) echo "profile=java25" >> "$GITHUB_OUTPUT" ;;
+            go-service)     echo "profile=go"     >> "$GITHUB_OUTPUT" ;;
+            rust-service)   echo "profile=rust"   >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Start infra and build ${{ matrix.service }}
+        env:
+          SERVICE_CPUS: "2.0"
+          SERVICE_MEM: "1g"
+          RISK_VELOCITY_LIMIT: "1000"
+        run: |
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.services.yml \
+            --profile "${{ steps.map.outputs.profile }}" up -d --build \
+            postgres redis redpanda redpanda-init sanctions-init "${{ matrix.service }}"
+
+      - name: Run Shared Contract, Financial Invariant & Concurrency Suite
+        run: |
+          docker build -t frb-verifier tests/
+          docker run --rm --network host \
+            -e SERVICE_URL=http://127.0.0.1:8080 \
+            -e DB_DSN=postgresql://fintech:fintech@127.0.0.1:5432/fintech \
+            -e KAFKA_BROKERS=127.0.0.1:19092 \
+            frb-verifier
+
+      - name: Dump service logs on failure
+        if: failure()
+        run: |
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.services.yml \
+            --profile "${{ steps.map.outputs.profile }}" logs "${{ matrix.service }}"
+
+      - name: Cleanup containers
+        if: always()
+        run: |
+          docker compose -f infra/docker-compose.yml -f infra/docker-compose.services.yml \
+            --profile "${{ steps.map.outputs.profile }}" down -v
