@@ -81,9 +81,9 @@ fintech-runtime-bench/
 
 ---
 
-## Status
+## Status & Reproducibility
 
-> **In Progress:** Track progress across Milestones & Issues on [GitHub Issues](https://github.com/ishakturk/fintech-runtime-bench/issues). Benchmark tables, charts, and the Executive CTO Decision Matrix will be populated automatically upon completion of Milestone 4.
+> **Verified & Published:** All 5 implementations pass 100% of `tests/verify_service.py` in GitHub Actions CI, and all results below were captured on clean Linux runners via [GitHub Actions Run #48868384002](https://github.com/ishakturk/fintech-runtime-bench/actions/runs/48868384002). Reproduce locally with `./benchmarks/run_benchmarks.sh` (or `.\benchmarks\run_benchmarks.ps1`) or re-trigger the `workflow_dispatch` benchmark pipeline directly in GitHub Actions.
 
 ---
 
@@ -99,11 +99,11 @@ fintech-runtime-bench/
 | **W1 Transfer p50 / p99 Latency (ms)** | 2.20 / 3.69 | 3.59 / 6.80 | 1.58 / 4.44 | 2.66 / 5.45 | 2.48 / 4.77 | — |
 | **W1 Steady Peak RSS (MiB)** | 478 | 684 | 645 | 34 | 23 | **0.0%** |
 | **W1 Average CPU Utilization (%)** | 11.8% | 16.9% | 10.3% | 15.7% | 8.2% | — |
-| **W4 EOD 100k Duration (ms)** | 278 | 243 | 124 | 198 | 124 | **100.5%** |
+| **W4 EOD 100k Duration (ms)** | 278 | 243 | 124 | 198 | 124 | **100.0%** |
 | **W4 EOD 100k Peak RSS (MiB)** | 1528 | 1721 | 1025 | 123 | 54 | — |
 | **W4 Total GC Pause Time (ms)** | 1143.0 | 0.0 | 1.0 | 12.1 | 0.0 | **99.9%** |
 | **Cold Start TTFT (ms)** | 4021 | 6250 | 2668 | 472 | 464 | **38.0%** |
-| **W5 Redpanda 200k Drain (msgs/sec)** | 208,699 | 174,239 | 265,302 | 161,463 | 116,222 | — |
+| **W5 Redpanda 400k Drain (msgs/sec)** | 208,699 | 174,239 | 265,302 | 161,463 | 116,222 | — |
 | **Est. AWS Fargate / Month (1B tx)** | $79 | $118 | $72 | $99 | $54 | — |
 
 ### 1B. Tight Cloud Container (`1 vCPU / 512MB` Budget & `256MB` Survival Test)
@@ -123,7 +123,7 @@ fintech-runtime-bench/
 #### Payday Burst — 60s Cold-Start & Warmup Decay Curve
 ![Warmup Decay Curve](results/charts/02_warmup_decay_curve.png)
 
-#### Memory Footprint Staircase (Steady Payments vs. 100k EOD Reconciliation vs. 200k Kafka Drain)
+#### Memory Footprint Staircase (Steady Payments vs. 100k EOD Reconciliation vs. 400k Kafka Drain)
 ![Memory Staircase](results/charts/03_memory_staircase.png)
 
 #### Cold Start TTFT & Container Image Footprint
@@ -145,7 +145,19 @@ fintech-runtime-bench/
 | **Go 1.24 (chi + pgx)** | PASS | 9.7 | 39 | 2,575 | 5.1 | 0 | 5.5 | 11x (0.25 vCPU / 0.5 GB) = **$99/mo** |
 | **Rust (axum + sqlx)** | PASS | 33.3 | 162 | 2,628 | 4.6 | 0 | 4.8 | 6x (0.25 vCPU / 0.5 GB) = **$54/mo** |
 
-### 4. Executive CTO Decision Matrix (Banking & FinTech)
+### 4. Key Empirical Takeaways (Answering the AWS re:Invent 2026 Debate)
+
+1. **Upgrading Java 8 → Java 25 LTS is a genuine leap — not marketing hype:**
+   * **EOD 100k Reconciliation (`W4`, 2GB):** Java 25 (`-XX:+UseCompactObjectHeaders` + Generational ZGC) cut duration from `278 ms → 124 ms` — **tying Rust (`124 ms`)** — while eliminating **99.9% of GC pause time** (`1,143 ms → 1.0 ms`) and cutting peak EOD RSS by **40% vs. Java 21** (`1,721 MiB → 1,025 MiB`).
+   * **Cold Start & Survival:** Project Leyden AOT cut Java 25 cold start **57% vs. Java 21** (`6.25 s → 2.67 s`) and made Java 25 the **only JVM stack to survive the 256MB container boot check**.
+   * **Async Kafka Clearing (`W5`, 400k events):** Java 25's JIT + Compact Object Headers + batch consumer hit **`265,302 msgs/sec`** (note: Rust's `StreamConsumer::recv()` processes records one-by-one vs. Java's 500-record `poll()` batch while using **9x less RAM**).
+2. **Yet AWS's DRAM & density argument for Rust/Go is 100% real:**
+   * **20x–28x Memory Gap:** Under steady multi-currency payment traffic, **Rust (`23 MiB`)** and **Go (`34 MiB`)** use a tiny fraction of **Java 25 (`645 MiB`)**. Inside a strict `512MB` container, **all three JVMs OOM'd** on 100k in-memory EOD reconciliation while **Rust (`180 ms`, `54 MiB`)** and **Go (`395 ms`, `123 MiB`)** completed effortlessly.
+   * **Instant Autoscaling & Tiny Images:** Go (`9.7 MB` image, `472 ms` boot) and Rust (`33.3 MB` image, `464 ms` boot) start **6x–13x faster** than JVM stacks with zero JIT warmup spike.
+   * **AWS ECS Fargate FinOps (1B transfers/month, 3x peak HA):** **Rust (`$54/mo`)** achieves the lowest total compute bill (25% cheaper than **Java 25 `$72/mo`**, 32% cheaper than **Java 8 `$79/mo`**, and 45% cheaper than **Go `$99/mo`** due to Rust's lower `8.2%` CPU utilization).
+3. **The Corporate Verdict:** Most banks and fintechs running legacy Java 8 will capture massive latency, GC-pause, and cloud-cost gains (`$79 → $72/mo`, `-99.9%` GC pauses, `-34%` cold start, `2.2x` faster EOD) simply by upgrading to **Java 25 LTS** — reserving **Rust** for DRAM-constrained fleets, edge risk/clearing engines, or hyperscaler scale where a 25%–50% compute savings outweighs rewrite and hiring costs, and **Go** for lightweight cloud-native services prioritizing tiny images and fast onboarding.
+
+### 5. Executive CTO Decision Matrix (Banking & FinTech)
 
 | Strategy | Best Corporate Fit | Key Trade-off |
 | :--- | :--- | :--- |

@@ -11,11 +11,11 @@
 | **W1 Transfer p50 / p99 Latency (ms)** | 2.20 / 3.69 | 3.59 / 6.80 | 1.58 / 4.44 | 2.66 / 5.45 | 2.48 / 4.77 | — |
 | **W1 Steady Peak RSS (MiB)** | 478 | 684 | 645 | 34 | 23 | **0.0%** |
 | **W1 Average CPU Utilization (%)** | 11.8% | 16.9% | 10.3% | 15.7% | 8.2% | — |
-| **W4 EOD 100k Duration (ms)** | 278 | 243 | 124 | 198 | 124 | **100.5%** |
+| **W4 EOD 100k Duration (ms)** | 278 | 243 | 124 | 198 | 124 | **100.0%** |
 | **W4 EOD 100k Peak RSS (MiB)** | 1528 | 1721 | 1025 | 123 | 54 | — |
 | **W4 Total GC Pause Time (ms)** | 1143.0 | 0.0 | 1.0 | 12.1 | 0.0 | **99.9%** |
 | **Cold Start TTFT (ms)** | 4021 | 6250 | 2668 | 472 | 464 | **38.0%** |
-| **W5 Redpanda 200k Drain (msgs/sec)** | 208,699 | 174,239 | 265,302 | 161,463 | 116,222 | — |
+| **W5 Redpanda 400k Drain (msgs/sec)** | 208,699 | 174,239 | 265,302 | 161,463 | 116,222 | — |
 | **Est. AWS Fargate / Month (1B tx)** | $79 | $118 | $72 | $99 | $54 | — |
 
 ### 1B. Tight Cloud Container (`1 vCPU / 512MB` Budget & `256MB` Survival Test)
@@ -35,7 +35,7 @@
 #### Payday Burst — 60s Cold-Start & Warmup Decay Curve
 ![Warmup Decay Curve](results/charts/02_warmup_decay_curve.png)
 
-#### Memory Footprint Staircase (Steady Payments vs. 100k EOD Reconciliation vs. 200k Kafka Drain)
+#### Memory Footprint Staircase (Steady Payments vs. 100k EOD Reconciliation vs. 400k Kafka Drain)
 ![Memory Staircase](results/charts/03_memory_staircase.png)
 
 #### Cold Start TTFT & Container Image Footprint
