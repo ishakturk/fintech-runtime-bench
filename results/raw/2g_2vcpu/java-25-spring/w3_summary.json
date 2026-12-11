@@ -1,0 +1,502 @@
+{
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 30053.529614,
+    "isStdOutTTY": false
+  },
+  "metrics": {
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99.9)": 0,
+        "max": 0,
+        "avg": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.01420892064537375,
+        "med": 0.012879,
+        "p(95)": 0.0247772,
+        "p(99)": 0.03882439999999997,
+        "p(99.9)": 0.06833945200000081,
+        "max": 0.084477
+      }
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "p(99)": 0.044507599999999946,
+        "p(99.9)": 0.06549965600000088,
+        "max": 0.153331,
+        "avg": 0.026630859729996723,
+        "med": 0.026389,
+        "p(95)": 0.035736
+      },
+      "type": "trend"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3037,
+        "rate": 101.05302235732265
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 5.968306,
+        "avg": 1.398746411196268,
+        "med": 1.490476,
+        "p(95)": 1.907173,
+        "p(99)": 2.697512,
+        "p(99.9)": 5.473071000000077
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 3001,
+        "fails": 0
+      }
+    },
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3037
+      },
+      "type": "rate"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 80,
+        "min": 80,
+        "max": 80
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 1121288,
+        "rate": 37309.69421567257
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1.296486395456044,
+        "med": 1.395601,
+        "p(95)": 1.7648777999999996,
+        "p(99)": 2.544842239999991,
+        "p(99.9)": 5.054346808000008,
+        "max": 5.687655
+      }
+    },
+    "hot_contention_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 1.395841,
+        "p(95)": 1.752679,
+        "p(99)": 2.466303,
+        "p(99.9)": 5.055055000000054,
+        "max": 5.687655,
+        "avg": 1.2960927544151963
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 99.85515972812817,
+        "count": 3001
+      }
+    },
+    "vus": {
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 1
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "idempotency_replays": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 451,
+        "rate": 15.006556826852984
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 5.631631,
+        "avg": 1.2556466150806718,
+        "med": 1.356803,
+        "p(95)": 1.7153107999999997,
+        "p(99)": 2.495704279999993,
+        "p(99.9)": 5.003242660000009
+      }
+    },
+    "http_req_duration": {
+      "contains": "time",
+      "values": {
+        "p(95)": 1.7648777999999996,
+        "p(99)": 2.544842239999991,
+        "p(99.9)": 5.054346808000008,
+        "max": 5.687655,
+        "avg": 1.296486395456044,
+        "med": 1.395601
+      },
+      "type": "trend"
+    },
+    "http_req_connecting": {
+      "values": {
+        "avg": 0.003586903852486005,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0.08583939999999998,
+        "p(99.9)": 0.1275842480000057,
+        "max": 3.813222
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 1763984,
+        "rate": 58694.736447138435
+      },
+      "type": "counter"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.00882299999999999,
+        "p(99)": 0.11857036,
+        "p(99.9)": 0.17014888800000572,
+        "max": 3.852301,
+        "avg": 0.007770611787948654,
+        "med": 0.002794
+      }
+    }
+  },
+  "setup_data": {
+    "peers": [
+      {
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.593886Z",
+        "currency": "USD",
+        "iban": "US00C227255A333F4A8C93AA",
+        "id": "c227255a-333f-4a8c-93aa-2f16d5a2de6d",
+        "owner_name": "Merchant Peer 0"
+      },
+      {
+        "owner_name": "Merchant Peer 1",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.594751Z",
+        "currency": "USD",
+        "iban": "US0061CDF07B4E4F4673B204",
+        "id": "61cdf07b-4e4f-4673-b204-6ca5c4881a80"
+      },
+      {
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.595702Z",
+        "currency": "USD",
+        "iban": "US0058E248D494114674A584",
+        "id": "58e248d4-9411-4674-a584-b9767f39da3d",
+        "owner_name": "Merchant Peer 2"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.596647Z",
+        "currency": "USD",
+        "iban": "US000A76D310A9D441E2B1B1",
+        "id": "0a76d310-a9d4-41e2-b1b1-030a5ff6eea4",
+        "owner_name": "Merchant Peer 3",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.59744Z",
+        "currency": "USD",
+        "iban": "US005A46D847D8DA4BADBA4E",
+        "id": "5a46d847-d8da-4bad-ba4e-accddac84bd1",
+        "owner_name": "Merchant Peer 4",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "created_at": "2026-12-11T20:35:17.598236Z",
+        "currency": "USD",
+        "iban": "US00EE1F996FA7B34A719831",
+        "id": "ee1f996f-a7b3-4a71-9831-2bd03c61f86b",
+        "owner_name": "Merchant Peer 5",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00"
+      },
+      {
+        "created_at": "2026-12-11T20:35:17.599114Z",
+        "currency": "USD",
+        "iban": "US00AC0BCD788EF7499896EE",
+        "id": "ac0bcd78-8ef7-4998-96ee-2bf5b386076f",
+        "owner_name": "Merchant Peer 6",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00"
+      },
+      {
+        "iban": "US004392B6E354084A3CADD6",
+        "id": "4392b6e3-5408-4a3c-add6-9ee0dd1f57af",
+        "owner_name": "Merchant Peer 7",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.600428Z",
+        "currency": "USD"
+      },
+      {
+        "owner_name": "Merchant Peer 8",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.60122Z",
+        "currency": "USD",
+        "iban": "US002421D68188534ADAA8D4",
+        "id": "2421d681-8853-4ada-a8d4-85c6a362a0aa"
+      },
+      {
+        "id": "474dfc57-e5ae-4ab6-b97c-9a994d1f81b7",
+        "owner_name": "Merchant Peer 9",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.601944Z",
+        "currency": "USD",
+        "iban": "US00474DFC57E5AE4AB6B97C"
+      },
+      {
+        "iban": "US00829B804C851B48BFB5C2",
+        "id": "829b804c-851b-48bf-b5c2-530d480f3e95",
+        "owner_name": "Merchant Peer 10",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.602643Z",
+        "currency": "USD"
+      },
+      {
+        "iban": "US0011510942A5084C988197",
+        "id": "11510942-a508-4c98-8197-8820e84fec59",
+        "owner_name": "Merchant Peer 11",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.603393Z",
+        "currency": "USD"
+      },
+      {
+        "owner_name": "Merchant Peer 12",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.604157Z",
+        "currency": "USD",
+        "iban": "US0024C6E25A5C3248FEBB83",
+        "id": "24c6e25a-5c32-48fe-bb83-855cb305d9d1"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.604963Z",
+        "currency": "USD",
+        "iban": "US00BF19BCD6203840409951",
+        "id": "bf19bcd6-2038-4040-9951-c72a6602f0bb",
+        "owner_name": "Merchant Peer 13",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.605761Z",
+        "currency": "USD",
+        "iban": "US000B43C0CD00544F2D87A3",
+        "id": "0b43c0cd-0054-4f2d-87a3-34e724b92a73",
+        "owner_name": "Merchant Peer 14",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "currency": "USD",
+        "iban": "US00D2CF25AE9761436B9470",
+        "id": "d2cf25ae-9761-436b-9470-bf12b0b91d39",
+        "owner_name": "Merchant Peer 15",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.606444Z"
+      },
+      {
+        "id": "9a45ef05-6903-4123-90f6-3406b79eff70",
+        "owner_name": "Merchant Peer 16",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.60714Z",
+        "currency": "USD",
+        "iban": "US009A45EF056903412390F6"
+      },
+      {
+        "currency": "USD",
+        "iban": "US0030661C18845846DE8F98",
+        "id": "30661c18-8458-46de-8f98-a17b7b28c140",
+        "owner_name": "Merchant Peer 17",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.607814Z"
+      },
+      {
+        "balance": "50000000.00",
+        "created_at": "2026-12-11T20:35:17.608478Z",
+        "currency": "USD",
+        "iban": "US00E2CA328A9D9A4398A953",
+        "id": "e2ca328a-9d9a-4398-a953-54f251e51628",
+        "owner_name": "Merchant Peer 18",
+        "risk_tier": "STANDARD"
+      },
+      {
+        "created_at": "2026-12-11T20:35:17.609401Z",
+        "currency": "USD",
+        "iban": "US0044EED8EB5FCA4CB1BF62",
+        "id": "44eed8eb-5fca-4cb1-bf62-dbf73c89b7ad",
+        "owner_name": "Merchant Peer 19",
+        "risk_tier": "STANDARD",
+        "balance": "50000000.00"
+      }
+    ],
+    "replayKeys": [
+      {
+        "from": "c227255a-333f-4a8c-93aa-2f16d5a2de6d",
+        "key": "w3-replay-seed-0-1797021317610",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "from": "61cdf07b-4e4f-4673-b204-6ca5c4881a80",
+        "key": "w3-replay-seed-1-1797021317613",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "from": "58e248d4-9411-4674-a584-b9767f39da3d",
+        "key": "w3-replay-seed-2-1797021317615",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "from": "0a76d310-a9d4-41e2-b1b1-030a5ff6eea4",
+        "key": "w3-replay-seed-3-1797021317618",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "key": "w3-replay-seed-4-1797021317620",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+        "from": "5a46d847-d8da-4bad-ba4e-accddac84bd1"
+      },
+      {
+        "key": "w3-replay-seed-5-1797021317622",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+        "from": "ee1f996f-a7b3-4a71-9831-2bd03c61f86b"
+      },
+      {
+        "from": "ac0bcd78-8ef7-4998-96ee-2bf5b386076f",
+        "key": "w3-replay-seed-6-1797021317624",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "from": "4392b6e3-5408-4a3c-add6-9ee0dd1f57af",
+        "key": "w3-replay-seed-7-1797021317626",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "from": "2421d681-8853-4ada-a8d4-85c6a362a0aa",
+        "key": "w3-replay-seed-8-1797021317628",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "from": "474dfc57-e5ae-4ab6-b97c-9a994d1f81b7",
+        "key": "w3-replay-seed-9-1797021317630",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "key": "w3-replay-seed-10-1797021317632",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+        "from": "829b804c-851b-48bf-b5c2-530d480f3e95"
+      },
+      {
+        "from": "11510942-a508-4c98-8197-8820e84fec59",
+        "key": "w3-replay-seed-11-1797021317633",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461"
+      },
+      {
+        "key": "w3-replay-seed-12-1797021317635",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+        "from": "24c6e25a-5c32-48fe-bb83-855cb305d9d1"
+      },
+      {
+        "key": "w3-replay-seed-13-1797021317636",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+        "from": "bf19bcd6-2038-4040-9951-c72a6602f0bb"
+      },
+      {
+        "key": "w3-replay-seed-14-1797021317638",
+        "to": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+        "from": "0b43c0cd-0054-4f2d-87a3-34e724b92a73"
+      }
+    ],
+    "hotTreasury": {
+      "balance": "50000000.00",
+      "created_at": "2026-12-11T20:35:17.591789Z",
+      "currency": "USD",
+      "iban": "US0091A9E8479D1B4BCCA49B",
+      "id": "91a9e847-9d1b-4bcc-a49b-866ea8018461",
+      "owner_name": "Hot Treasury Core",
+      "risk_tier": "STANDARD"
+    }
+  },
+  "root_group": {
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+        {
+          "name": "contention status 201",
+          "path": "::contention status 201",
+          "id": "6ad53a3c43e8746af42516bfbe40615d",
+          "passes": 3001,
+          "fails": 0
+        }
+      ],
+    "name": ""
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "med",
+      "p(95)",
+      "p(99)",
+      "p(99.9)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  }
+}

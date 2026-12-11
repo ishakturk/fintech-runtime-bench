@@ -1,0 +1,8 @@
+{
+  "stack": "go-service",
+  "build_seconds": 39,
+  "image_size_mb": 9.65,
+  "source_loc": 2575,
+  "survived_256mb": true,
+  "startup_256mb_ms": 138
+}

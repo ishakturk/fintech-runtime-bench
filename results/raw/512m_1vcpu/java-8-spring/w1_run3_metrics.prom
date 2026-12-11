@@ -1,0 +1,1190 @@
+# HELP hikaricp_connections_timeout_total Connection timeout total count
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{pool="ledger-hikari",runtime="java-8-spring",} 0.0
+# HELP process_cpu_usage The "recent cpu usage" for the Java Virtual Machine process
+# TYPE process_cpu_usage gauge
+process_cpu_usage{runtime="java-8-spring",} 0.17008264462809916
+# HELP hikaricp_connections_idle Idle connections
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{pool="ledger-hikari",runtime="java-8-spring",} 25.0
+# HELP system_load_average_1m The sum of the number of runnable entities queued to available processors and the number of runnable entities running on the available processors averaged over a period of time
+# TYPE system_load_average_1m gauge
+system_load_average_1m{runtime="java-8-spring",} 1.28271484375
+# HELP executor_active_threads The approximate number of threads that are actively executing tasks
+# TYPE executor_active_threads gauge
+executor_active_threads{name="applicationTaskExecutor",runtime="java-8-spring",} 0.0
+executor_active_threads{name="taskScheduler",runtime="java-8-spring",} 0.0
+# HELP jvm_threads_peak_threads The peak live thread count since the Java virtual machine started or peak was reset
+# TYPE jvm_threads_peak_threads gauge
+jvm_threads_peak_threads{runtime="java-8-spring",} 139.0
+# HELP executor_pool_max_threads The maximum allowed number of threads in the pool
+# TYPE executor_pool_max_threads gauge
+executor_pool_max_threads{name="applicationTaskExecutor",runtime="java-8-spring",} 2.147483647E9
+executor_pool_max_threads{name="taskScheduler",runtime="java-8-spring",} 2.147483647E9
+# HELP disk_total_bytes Total space for path
+# TYPE disk_total_bytes gauge
+disk_total_bytes{path="/app/.",runtime="java-8-spring",} 1.54993672192E11
+# HELP jvm_memory_used_bytes The amount of used memory
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{area="heap",id="G1 Eden Space",runtime="java-8-spring",} 3145728.0
+jvm_memory_used_bytes{area="heap",id="G1 Old Gen",runtime="java-8-spring",} 6.12564E7
+jvm_memory_used_bytes{area="nonheap",id="Code Cache",runtime="java-8-spring",} 1.6617024E7
+jvm_memory_used_bytes{area="heap",id="G1 Survivor Space",runtime="java-8-spring",} 1048576.0
+jvm_memory_used_bytes{area="nonheap",id="Compressed Class Space",runtime="java-8-spring",} 8146560.0
+jvm_memory_used_bytes{area="nonheap",id="Metaspace",runtime="java-8-spring",} 6.7310288E7
+# HELP application_started_time_seconds Time taken to start the application
+# TYPE application_started_time_seconds gauge
+application_started_time_seconds{main_application_class="com.fintech.ledger.LedgerApplication",runtime="java-8-spring",} 6.729
+# HELP hikaricp_connections_pending Pending threads
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{pool="ledger-hikari",runtime="java-8-spring",} 0.0
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads{runtime="java-8-spring",} 138.0
+# HELP jvm_gc_pause_seconds Time spent in GC pause
+# TYPE jvm_gc_pause_seconds summary
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="GCLocker Initiated GC",runtime="java-8-spring",} 1.0
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="GCLocker Initiated GC",runtime="java-8-spring",} 0.017
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="G1 Humongous Allocation",runtime="java-8-spring",} 1.0
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="G1 Humongous Allocation",runtime="java-8-spring",} 0.007
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="G1 Evacuation Pause",runtime="java-8-spring",} 99.0
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="G1 Evacuation Pause",runtime="java-8-spring",} 0.917
+jvm_gc_pause_seconds_count{action="end of minor GC",cause="Metadata GC Threshold",runtime="java-8-spring",} 2.0
+jvm_gc_pause_seconds_sum{action="end of minor GC",cause="Metadata GC Threshold",runtime="java-8-spring",} 0.035
+# HELP jvm_gc_pause_seconds_max Time spent in GC pause
+# TYPE jvm_gc_pause_seconds_max gauge
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="GCLocker Initiated GC",runtime="java-8-spring",} 0.0
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="G1 Humongous Allocation",runtime="java-8-spring",} 0.007
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="G1 Evacuation Pause",runtime="java-8-spring",} 0.012
+jvm_gc_pause_seconds_max{action="end of minor GC",cause="Metadata GC Threshold",runtime="java-8-spring",} 0.0
+# HELP tomcat_sessions_active_max_sessions  
+# TYPE tomcat_sessions_active_max_sessions gauge
+tomcat_sessions_active_max_sessions{runtime="java-8-spring",} 0.0
+# HELP executor_queued_tasks The approximate number of tasks that are queued for execution
+# TYPE executor_queued_tasks gauge
+executor_queued_tasks{name="applicationTaskExecutor",runtime="java-8-spring",} 0.0
+executor_queued_tasks{name="taskScheduler",runtime="java-8-spring",} 1.0
+# HELP hikaricp_connections_max Max connections
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{pool="ledger-hikari",runtime="java-8-spring",} 25.0
+# HELP jvm_gc_memory_promoted_bytes_total Count of positive increases in the size of the old generation memory pool before GC to after GC
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total{runtime="java-8-spring",} 9.9924184E7
+# HELP hikaricp_connections_creation_seconds_max Connection creation time
+# TYPE hikaricp_connections_creation_seconds_max gauge
+hikaricp_connections_creation_seconds_max{pool="ledger-hikari",runtime="java-8-spring",} 0.0
+# HELP hikaricp_connections_creation_seconds Connection creation time
+# TYPE hikaricp_connections_creation_seconds summary
+hikaricp_connections_creation_seconds_count{pool="ledger-hikari",runtime="java-8-spring",} 24.0
+hikaricp_connections_creation_seconds_sum{pool="ledger-hikari",runtime="java-8-spring",} 1.757
+# HELP jvm_memory_usage_after_gc_percent The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+# TYPE jvm_memory_usage_after_gc_percent gauge
+jvm_memory_usage_after_gc_percent{area="heap",pool="long-lived",runtime="java-8-spring",} 0.20715835246633976
+# HELP logback_events_total Number of log events that were enabled by the effective log level
+# TYPE logback_events_total counter
+logback_events_total{level="warn",runtime="java-8-spring",} 0.0
+logback_events_total{level="error",runtime="java-8-spring",} 0.0
+logback_events_total{level="debug",runtime="java-8-spring",} 0.0
+logback_events_total{level="info",runtime="java-8-spring",} 9.0
+logback_events_total{level="trace",runtime="java-8-spring",} 0.0
+# HELP executor_queue_remaining_tasks The number of additional elements that this queue can ideally accept without blocking
+# TYPE executor_queue_remaining_tasks gauge
+executor_queue_remaining_tasks{name="applicationTaskExecutor",runtime="java-8-spring",} 2.147483647E9
+executor_queue_remaining_tasks{name="taskScheduler",runtime="java-8-spring",} 2.147483647E9
+# HELP http_server_requests_seconds Duration of HTTP server request handling
+# TYPE http_server_requests_seconds summary
+http_server_requests_seconds_count{exception="None",method="POST",outcome="SUCCESS",runtime="java-8-spring",status="201",uri="/api/v1/transfers",} 19322.0
+http_server_requests_seconds_sum{exception="None",method="POST",outcome="SUCCESS",runtime="java-8-spring",status="201",uri="/api/v1/transfers",} 437.842921607
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/health",} 1.0
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/health",} 0.284690313
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/metrics",} 2.0
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/metrics",} 0.218402886
+http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/api/v1/accounts/{id}/statement",} 5523.0
+http_server_requests_seconds_sum{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/api/v1/accounts/{id}/statement",} 5.593553578
+http_server_requests_seconds_count{exception="None",method="POST",outcome="SUCCESS",runtime="java-8-spring",status="201",uri="/api/v1/accounts",} 400.0
+http_server_requests_seconds_sum{exception="None",method="POST",outcome="SUCCESS",runtime="java-8-spring",status="201",uri="/api/v1/accounts",} 0.718413233
+# HELP http_server_requests_seconds_max Duration of HTTP server request handling
+# TYPE http_server_requests_seconds_max gauge
+http_server_requests_seconds_max{exception="None",method="POST",outcome="SUCCESS",runtime="java-8-spring",status="201",uri="/api/v1/transfers",} 0.025657651
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/health",} 0.0
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/metrics",} 0.195736785
+http_server_requests_seconds_max{exception="None",method="GET",outcome="SUCCESS",runtime="java-8-spring",status="200",uri="/api/v1/accounts/{id}/statement",} 0.01335176
+http_server_requests_seconds_max{exception="None",method="POST",outcome="SUCCESS",runtime="java-8-spring",status="201",uri="/api/v1/accounts",} 0.013574503
+# HELP jvm_memory_committed_bytes The amount of memory in bytes that is committed for the Java virtual machine to use
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{area="heap",id="G1 Eden Space",runtime="java-8-spring",} 3.8797312E7
+jvm_memory_committed_bytes{area="heap",id="G1 Old Gen",runtime="java-8-spring",} 7.340032E7
+jvm_memory_committed_bytes{area="nonheap",id="Code Cache",runtime="java-8-spring",} 2.9229056E7
+jvm_memory_committed_bytes{area="heap",id="G1 Survivor Space",runtime="java-8-spring",} 1048576.0
+jvm_memory_committed_bytes{area="nonheap",id="Compressed Class Space",runtime="java-8-spring",} 9076736.0
+jvm_memory_committed_bytes{area="nonheap",id="Metaspace",runtime="java-8-spring",} 7.1991296E7
+# HELP executor_pool_size_threads The current number of threads in the pool
+# TYPE executor_pool_size_threads gauge
+executor_pool_size_threads{name="applicationTaskExecutor",runtime="java-8-spring",} 0.0
+executor_pool_size_threads{name="taskScheduler",runtime="java-8-spring",} 1.0
+# HELP jdbc_connections_max Maximum number of active connections that can be allocated at the same time.
+# TYPE jdbc_connections_max gauge
+jdbc_connections_max{name="dataSource",runtime="java-8-spring",} 25.0
+# HELP clearing_messages_processed_total Total number of clearing messages processed from payments.clearing.in
+# TYPE clearing_messages_processed_total counter
+clearing_messages_processed_total{runtime="java-8-spring",} 0.0
+# HELP hikaricp_connections_min Min connections
+# TYPE hikaricp_connections_min gauge
+hikaricp_connections_min{pool="ledger-hikari",runtime="java-8-spring",} 5.0
+# HELP jvm_threads_states_threads The current number of threads
+# TYPE jvm_threads_states_threads gauge
+jvm_threads_states_threads{runtime="java-8-spring",state="waiting",} 5.0
+jvm_threads_states_threads{runtime="java-8-spring",state="timed-waiting",} 126.0
+jvm_threads_states_threads{runtime="java-8-spring",state="blocked",} 0.0
+jvm_threads_states_threads{runtime="java-8-spring",state="new",} 0.0
+jvm_threads_states_threads{runtime="java-8-spring",state="terminated",} 0.0
+jvm_threads_states_threads{runtime="java-8-spring",state="runnable",} 7.0
+# HELP tomcat_sessions_rejected_sessions_total  
+# TYPE tomcat_sessions_rejected_sessions_total counter
+tomcat_sessions_rejected_sessions_total{runtime="java-8-spring",} 0.0
+# HELP disk_free_bytes Usable space for path
+# TYPE disk_free_bytes gauge
+disk_free_bytes{path="/app/.",runtime="java-8-spring",} 9.3254295552E10
+# HELP jvm_classes_loaded_classes The number of classes that are currently loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_classes gauge
+jvm_classes_loaded_classes{runtime="java-8-spring",} 11713.0
+# HELP system_cpu_usage The "recent cpu usage" of the system the application is running in
+# TYPE system_cpu_usage gauge
+system_cpu_usage{runtime="java-8-spring",} 0.16991471074380166
+# HELP process_start_time_seconds Start time of the process since unix epoch.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds{runtime="java-8-spring",} 1.79702079201E9
+# HELP tomcat_sessions_alive_max_seconds  
+# TYPE tomcat_sessions_alive_max_seconds gauge
+tomcat_sessions_alive_max_seconds{runtime="java-8-spring",} 0.0
+# HELP jvm_gc_max_data_size_bytes Max size of long-lived heap memory pool
+# TYPE jvm_gc_max_data_size_bytes gauge
+jvm_gc_max_data_size_bytes{runtime="java-8-spring",} 2.95698432E8
+# HELP jvm_buffer_total_capacity_bytes An estimate of the total capacity of the buffers in this pool
+# TYPE jvm_buffer_total_capacity_bytes gauge
+jvm_buffer_total_capacity_bytes{id="mapped",runtime="java-8-spring",} 0.0
+jvm_buffer_total_capacity_bytes{id="direct",runtime="java-8-spring",} 1055614.0
+# HELP jdbc_connections_min Minimum number of idle connections in the pool.
+# TYPE jdbc_connections_min gauge
+jdbc_connections_min{name="dataSource",runtime="java-8-spring",} 5.0
+# HELP jvm_gc_overhead_percent An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter, in the range [0..1]
+# TYPE jvm_gc_overhead_percent gauge
+jvm_gc_overhead_percent{runtime="java-8-spring",} 0.003960087620221899
+# HELP hikaricp_connections_acquire_seconds Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds summary
+hikaricp_connections_acquire_seconds_count{pool="ledger-hikari",runtime="java-8-spring",} 37478.0
+hikaricp_connections_acquire_seconds_sum{pool="ledger-hikari",runtime="java-8-spring",} 240.70037073
+# HELP hikaricp_connections_acquire_seconds_max Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds_max gauge
+hikaricp_connections_acquire_seconds_max{pool="ledger-hikari",runtime="java-8-spring",} 0.001747604
+# HELP jvm_gc_live_data_size_bytes Size of long-lived heap memory pool after reclamation
+# TYPE jvm_gc_live_data_size_bytes gauge
+jvm_gc_live_data_size_bytes{runtime="java-8-spring",} 6.12564E7
+# HELP application_ready_time_seconds Time taken for the application to be ready to service requests
+# TYPE application_ready_time_seconds gauge
+application_ready_time_seconds{main_application_class="com.fintech.ledger.LedgerApplication",runtime="java-8-spring",} 6.797
+# HELP jvm_threads_daemon_threads The current number of live daemon threads
+# TYPE jvm_threads_daemon_threads gauge
+jvm_threads_daemon_threads{runtime="java-8-spring",} 133.0
+# HELP jvm_gc_memory_allocated_bytes_total Incremented for an increase in the size of the (young) heap memory pool after one GC to before the next
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total{runtime="java-8-spring",} 3.388997632E9
+# HELP lettuce_command_firstresponse_seconds Latency between command send and first response (first response received)
+# TYPE lettuce_command_firstresponse_seconds histogram
+lettuce_command_firstresponse_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 4.6592E-5
+lettuce_command_firstresponse_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 7.3216E-5
+lettuce_command_firstresponse_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 8.5504E-5
+lettuce_command_firstresponse_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 1.14176E-4
+lettuce_command_firstresponse_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 6.2208E-4
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 19105.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 19116.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 19143.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 19173.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 19197.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 19216.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 19228.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 19238.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 19249.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 19263.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 19267.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 19286.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 19300.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 19305.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 19308.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 19310.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 19310.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 19310.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 19312.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 19313.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 19315.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 19320.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 19321.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 19322.0
+lettuce_command_firstresponse_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 19322.0
+lettuce_command_firstresponse_seconds_count{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 19322.0
+lettuce_command_firstresponse_seconds_sum{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 2.29702002
+lettuce_command_firstresponse_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 0.0
+lettuce_command_firstresponse_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 0.0
+lettuce_command_firstresponse_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 0.0
+lettuce_command_firstresponse_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 0.0
+lettuce_command_firstresponse_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 383.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 384.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 387.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 390.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 391.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 391.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 391.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 393.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 395.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 395.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 395.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 398.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 399.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 399.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 399.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 399.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 400.0
+lettuce_command_firstresponse_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 400.0
+lettuce_command_firstresponse_seconds_count{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 400.0
+lettuce_command_firstresponse_seconds_sum{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.081626952
+lettuce_command_firstresponse_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 0.0
+lettuce_command_firstresponse_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 0.0
+lettuce_command_firstresponse_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 0.0
+lettuce_command_firstresponse_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 0.0
+lettuce_command_firstresponse_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 0.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 1.0
+lettuce_command_firstresponse_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 1.0
+lettuce_command_firstresponse_seconds_count{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 1.0
+lettuce_command_firstresponse_seconds_sum{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.004976455
+lettuce_command_firstresponse_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 7.2704E-5
+lettuce_command_firstresponse_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 1.21856E-4
+lettuce_command_firstresponse_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 1.46432E-4
+lettuce_command_firstresponse_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 3.92192E-4
+lettuce_command_firstresponse_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.00124416
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 33561.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 33582.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 33639.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 33694.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 33744.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 33767.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 33790.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 33808.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 33818.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 33836.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 33853.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 33905.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 33917.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 33920.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 33936.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 33953.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 33961.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 33981.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 33984.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 34002.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 34027.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 34042.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 34042.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 34042.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 34042.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 34042.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 34042.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 34044.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 34050.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 34068.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 34069.0
+lettuce_command_firstresponse_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 34069.0
+lettuce_command_firstresponse_seconds_count{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 34069.0
+lettuce_command_firstresponse_seconds_sum{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 7.782256037
+lettuce_command_firstresponse_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 6.8608E-5
+lettuce_command_firstresponse_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 9.3184E-5
+lettuce_command_firstresponse_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 1.01376E-4
+lettuce_command_firstresponse_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 1.87392E-4
+lettuce_command_firstresponse_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.001178624
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 19139.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 19147.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 19184.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 19217.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 19243.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 19259.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 19274.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 19281.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 19293.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 19299.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 19305.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 19331.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 19345.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 19349.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 19351.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 19352.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 19354.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 19354.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 19354.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 19357.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 19360.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 19361.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 19366.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 19370.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 19371.0
+lettuce_command_firstresponse_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 19371.0
+lettuce_command_firstresponse_seconds_count{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 19371.0
+lettuce_command_firstresponse_seconds_sum{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 2.989640015
+# HELP lettuce_command_firstresponse_seconds_max Latency between command send and first response (first response received)
+# TYPE lettuce_command_firstresponse_seconds_max gauge
+lettuce_command_firstresponse_seconds_max{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.001719218
+lettuce_command_firstresponse_seconds_max{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 1.15102E-4
+lettuce_command_firstresponse_seconds_max{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.0
+lettuce_command_firstresponse_seconds_max{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.004007666
+lettuce_command_firstresponse_seconds_max{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.002005239
+# HELP jvm_classes_unloaded_classes_total The total number of classes unloaded since the Java virtual machine has started execution
+# TYPE jvm_classes_unloaded_classes_total counter
+jvm_classes_unloaded_classes_total{runtime="java-8-spring",} 112.0
+# HELP jvm_memory_max_bytes The maximum amount of memory in bytes that can be used for memory management
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{area="heap",id="G1 Eden Space",runtime="java-8-spring",} -1.0
+jvm_memory_max_bytes{area="heap",id="G1 Old Gen",runtime="java-8-spring",} 2.95698432E8
+jvm_memory_max_bytes{area="nonheap",id="Code Cache",runtime="java-8-spring",} 5.0331648E7
+jvm_memory_max_bytes{area="heap",id="G1 Survivor Space",runtime="java-8-spring",} -1.0
+jvm_memory_max_bytes{area="nonheap",id="Compressed Class Space",runtime="java-8-spring",} 1.073741824E9
+jvm_memory_max_bytes{area="nonheap",id="Metaspace",runtime="java-8-spring",} -1.0
+# HELP process_files_open_files The open file descriptor count
+# TYPE process_files_open_files gauge
+process_files_open_files{runtime="java-8-spring",} 63.0
+# HELP tomcat_sessions_created_sessions_total  
+# TYPE tomcat_sessions_created_sessions_total counter
+tomcat_sessions_created_sessions_total{runtime="java-8-spring",} 0.0
+# HELP executor_completed_tasks_total The approximate total number of tasks that have completed execution
+# TYPE executor_completed_tasks_total counter
+executor_completed_tasks_total{name="applicationTaskExecutor",runtime="java-8-spring",} 0.0
+executor_completed_tasks_total{name="taskScheduler",runtime="java-8-spring",} 1186.0
+# HELP hikaricp_connections_usage_seconds Connection usage time
+# TYPE hikaricp_connections_usage_seconds summary
+hikaricp_connections_usage_seconds_count{pool="ledger-hikari",runtime="java-8-spring",} 37478.0
+hikaricp_connections_usage_seconds_sum{pool="ledger-hikari",runtime="java-8-spring",} 103.023
+# HELP hikaricp_connections_usage_seconds_max Connection usage time
+# TYPE hikaricp_connections_usage_seconds_max gauge
+hikaricp_connections_usage_seconds_max{pool="ledger-hikari",runtime="java-8-spring",} 0.023
+# HELP executor_pool_core_threads The core number of threads for the pool
+# TYPE executor_pool_core_threads gauge
+executor_pool_core_threads{name="applicationTaskExecutor",runtime="java-8-spring",} 8.0
+executor_pool_core_threads{name="taskScheduler",runtime="java-8-spring",} 1.0
+# HELP jvm_buffer_memory_used_bytes An estimate of the memory that the Java virtual machine is using for this buffer pool
+# TYPE jvm_buffer_memory_used_bytes gauge
+jvm_buffer_memory_used_bytes{id="mapped",runtime="java-8-spring",} 0.0
+jvm_buffer_memory_used_bytes{id="direct",runtime="java-8-spring",} 1055615.0
+# HELP hikaricp_connections Total connections
+# TYPE hikaricp_connections gauge
+hikaricp_connections{pool="ledger-hikari",runtime="java-8-spring",} 25.0
+# HELP hikaricp_connections_active Active connections
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{pool="ledger-hikari",runtime="java-8-spring",} 0.0
+# HELP lettuce_command_completion_seconds_max Latency between command send and command completion (complete response received
+# TYPE lettuce_command_completion_seconds_max gauge
+lettuce_command_completion_seconds_max{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.001721007
+lettuce_command_completion_seconds_max{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 1.17672E-4
+lettuce_command_completion_seconds_max{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.0
+lettuce_command_completion_seconds_max{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.004011309
+lettuce_command_completion_seconds_max{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.00200787
+# HELP lettuce_command_completion_seconds Latency between command send and command completion (complete response received
+# TYPE lettuce_command_completion_seconds histogram
+lettuce_command_completion_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 4.6592E-5
+lettuce_command_completion_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 7.7312E-5
+lettuce_command_completion_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 8.96E-5
+lettuce_command_completion_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 1.14176E-4
+lettuce_command_completion_seconds{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 6.2208E-4
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 19100.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 19115.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 19142.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 19171.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 19197.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 19215.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 19227.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 19238.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 19249.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 19263.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 19267.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 19286.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 19300.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 19305.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 19308.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 19310.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 19310.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 19310.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 19312.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 19313.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 19315.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 19320.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 19321.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 19322.0
+lettuce_command_completion_seconds_bucket{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 19322.0
+lettuce_command_completion_seconds_count{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 19322.0
+lettuce_command_completion_seconds_sum{command="INCR",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 2.335507656
+lettuce_command_completion_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 0.0
+lettuce_command_completion_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 0.0
+lettuce_command_completion_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 0.0
+lettuce_command_completion_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 0.0
+lettuce_command_completion_seconds{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 383.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 384.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 387.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 389.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 391.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 391.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 391.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 393.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 395.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 395.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 395.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 398.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 399.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 399.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 399.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 399.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 400.0
+lettuce_command_completion_seconds_bucket{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 400.0
+lettuce_command_completion_seconds_count{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 400.0
+lettuce_command_completion_seconds_sum{command="PEXPIRE",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.083296438
+lettuce_command_completion_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 0.0
+lettuce_command_completion_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 0.0
+lettuce_command_completion_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 0.0
+lettuce_command_completion_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 0.0
+lettuce_command_completion_seconds{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 0.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 1.0
+lettuce_command_completion_seconds_bucket{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 1.0
+lettuce_command_completion_seconds_count{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 1.0
+lettuce_command_completion_seconds_sum{command="HELLO",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 0.010248818
+lettuce_command_completion_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 7.68E-5
+lettuce_command_completion_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 1.21856E-4
+lettuce_command_completion_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 1.46432E-4
+lettuce_command_completion_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 4.08576E-4
+lettuce_command_completion_seconds{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.00124416
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 33556.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 33576.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 33636.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 33691.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 33739.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 33767.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 33789.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 33807.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 33817.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 33835.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 33852.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 33904.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 33916.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 33920.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 33936.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 33953.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 33961.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 33981.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 33984.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 34002.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 34027.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 34042.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 34042.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 34042.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 34042.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 34042.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 34042.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 34044.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 34050.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 34068.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 34069.0
+lettuce_command_completion_seconds_bucket{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 34069.0
+lettuce_command_completion_seconds_count{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 34069.0
+lettuce_command_completion_seconds_sum{command="GET",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 7.891044938
+lettuce_command_completion_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.5",} 6.8608E-5
+lettuce_command_completion_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.9",} 9.3184E-5
+lettuce_command_completion_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.95",} 1.05472E-4
+lettuce_command_completion_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.99",} 1.87392E-4
+lettuce_command_completion_seconds{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",quantile="0.999",} 0.001178624
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001",} 19134.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001048576",} 19144.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001398101",} 19181.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.001747626",} 19213.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002097151",} 19240.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002446676",} 19256.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.002796201",} 19268.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003145726",} 19277.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003495251",} 19292.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.003844776",} 19297.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.004194304",} 19304.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.005592405",} 19329.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.006990506",} 19345.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.008388607",} 19349.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.009786708",} 19351.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.011184809",} 19352.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.01258291",} 19354.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.013981011",} 19354.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.015379112",} 19354.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.016777216",} 19357.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.022369621",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.027962026",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.033554431",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.039146836",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.044739241",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.050331646",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.055924051",} 19360.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.061516456",} 19361.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.067108864",} 19366.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.089478485",} 19370.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.111848106",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.134217727",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.156587348",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.178956969",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.20132659",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.223696211",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.246065832",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.268435456",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.357913941",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.447392426",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.536870911",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.626349396",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.715827881",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.805306366",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.894784851",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="0.984263336",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.073741824",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.431655765",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="1.789569706",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.147483647",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.505397588",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="2.863311529",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.22122547",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.579139411",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="3.937053352",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="4.294967296",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="5.726623061",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="7.158278826",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="8.589934591",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="10.021590356",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="11.453246121",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="12.884901886",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="14.316557651",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="15.748213416",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="17.179869184",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="22.906492245",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="28.633115306",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="34.359738367",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="40.086361428",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="45.812984489",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="51.53960755",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="57.266230611",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="62.992853672",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="68.719476736",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="91.625968981",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="114.532461226",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="137.438953471",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="160.345445716",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="183.251937961",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="206.158430206",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="229.064922451",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="251.971414696",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="274.877906944",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="300.0",} 19371.0
+lettuce_command_completion_seconds_bucket{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",le="+Inf",} 19371.0
+lettuce_command_completion_seconds_count{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 19371.0
+lettuce_command_completion_seconds_sum{command="SETEX",local="local:any",remote="redis/172.18.0.3:6379",runtime="java-8-spring",} 3.046420367
+# HELP process_files_max_files The maximum file descriptor count
+# TYPE process_files_max_files gauge
+process_files_max_files{runtime="java-8-spring",} 65536.0
+# HELP jvm_buffer_count_buffers An estimate of the number of buffers in the pool
+# TYPE jvm_buffer_count_buffers gauge
+jvm_buffer_count_buffers{id="mapped",runtime="java-8-spring",} 0.0
+jvm_buffer_count_buffers{id="direct",runtime="java-8-spring",} 135.0
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds{runtime="java-8-spring",} 250.772
+# HELP system_cpu_count The number of processors available to the Java virtual machine
+# TYPE system_cpu_count gauge
+system_cpu_count{runtime="java-8-spring",} 1.0
+# HELP tomcat_sessions_active_current_sessions  
+# TYPE tomcat_sessions_active_current_sessions gauge
+tomcat_sessions_active_current_sessions{runtime="java-8-spring",} 0.0
+# HELP tomcat_sessions_expired_sessions_total  
+# TYPE tomcat_sessions_expired_sessions_total counter
+tomcat_sessions_expired_sessions_total{runtime="java-8-spring",} 0.0

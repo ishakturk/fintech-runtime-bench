@@ -1,0 +1,320 @@
+# HELP application_ready_time_seconds Time taken for the application to be ready to service requests
+# TYPE application_ready_time_seconds gauge
+application_ready_time_seconds{main_application_class="com.fintech.ledger.LedgerApplication",runtime="java-25-spring"} 1.892
+# HELP application_started_time_seconds Time taken to start the application
+# TYPE application_started_time_seconds gauge
+application_started_time_seconds{main_application_class="com.fintech.ledger.LedgerApplication",runtime="java-25-spring"} 1.79
+# HELP clearing_messages_processed_total Total number of clearing messages processed from payments.clearing.in
+# TYPE clearing_messages_processed_total counter
+clearing_messages_processed_total{runtime="java-25-spring"} 0.0
+# HELP disk_free_bytes Usable space for path
+# TYPE disk_free_bytes gauge
+disk_free_bytes{path="/app/.",runtime="java-25-spring"} 8.8807870464E10
+# HELP disk_total_bytes Total space for path
+# TYPE disk_total_bytes gauge
+disk_total_bytes{path="/app/.",runtime="java-25-spring"} 1.54993672192E11
+# HELP hikaricp_connections Total connections
+# TYPE hikaricp_connections gauge
+hikaricp_connections{pool="FintechHikariPool",runtime="java-25-spring"} 25.0
+# HELP hikaricp_connections_acquire_seconds Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds summary
+hikaricp_connections_acquire_seconds_count{pool="FintechHikariPool",runtime="java-25-spring"} 27376
+hikaricp_connections_acquire_seconds_sum{pool="FintechHikariPool",runtime="java-25-spring"} 2.231721438
+# HELP hikaricp_connections_acquire_seconds_max Connection acquire time
+# TYPE hikaricp_connections_acquire_seconds_max gauge
+hikaricp_connections_acquire_seconds_max{pool="FintechHikariPool",runtime="java-25-spring"} 0.003521914
+# HELP hikaricp_connections_active Active connections
+# TYPE hikaricp_connections_active gauge
+hikaricp_connections_active{pool="FintechHikariPool",runtime="java-25-spring"} 0.0
+# HELP hikaricp_connections_creation_seconds Connection creation time
+# TYPE hikaricp_connections_creation_seconds summary
+hikaricp_connections_creation_seconds_count{pool="FintechHikariPool",runtime="java-25-spring"} 24
+hikaricp_connections_creation_seconds_sum{pool="FintechHikariPool",runtime="java-25-spring"} 0.309
+# HELP hikaricp_connections_creation_seconds_max Connection creation time
+# TYPE hikaricp_connections_creation_seconds_max gauge
+hikaricp_connections_creation_seconds_max{pool="FintechHikariPool",runtime="java-25-spring"} 0.0
+# HELP hikaricp_connections_idle Idle connections
+# TYPE hikaricp_connections_idle gauge
+hikaricp_connections_idle{pool="FintechHikariPool",runtime="java-25-spring"} 25.0
+# HELP hikaricp_connections_max Max connections
+# TYPE hikaricp_connections_max gauge
+hikaricp_connections_max{pool="FintechHikariPool",runtime="java-25-spring"} 25.0
+# HELP hikaricp_connections_min Min connections
+# TYPE hikaricp_connections_min gauge
+hikaricp_connections_min{pool="FintechHikariPool",runtime="java-25-spring"} 25.0
+# HELP hikaricp_connections_pending Pending threads
+# TYPE hikaricp_connections_pending gauge
+hikaricp_connections_pending{pool="FintechHikariPool",runtime="java-25-spring"} 0.0
+# HELP hikaricp_connections_timeout_total Connection timeout total count
+# TYPE hikaricp_connections_timeout_total counter
+hikaricp_connections_timeout_total{pool="FintechHikariPool",runtime="java-25-spring"} 0.0
+# HELP hikaricp_connections_usage_seconds Connection usage time
+# TYPE hikaricp_connections_usage_seconds summary
+hikaricp_connections_usage_seconds_count{pool="FintechHikariPool",runtime="java-25-spring"} 27376
+hikaricp_connections_usage_seconds_sum{pool="FintechHikariPool",runtime="java-25-spring"} 29.515
+# HELP hikaricp_connections_usage_seconds_max Connection usage time
+# TYPE hikaricp_connections_usage_seconds_max gauge
+hikaricp_connections_usage_seconds_max{pool="FintechHikariPool",runtime="java-25-spring"} 0.024
+# HELP http_server_requests_active_seconds  
+# TYPE http_server_requests_active_seconds summary
+http_server_requests_active_seconds_count{exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="UNKNOWN"} 1
+http_server_requests_active_seconds_sum{exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="UNKNOWN"} 0.005671551
+http_server_requests_active_seconds_count{exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="UNKNOWN"} 0
+http_server_requests_active_seconds_sum{exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="UNKNOWN"} 0.0
+# HELP http_server_requests_active_seconds_max  
+# TYPE http_server_requests_active_seconds_max gauge
+http_server_requests_active_seconds_max{exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="UNKNOWN"} 0.005678411
+http_server_requests_active_seconds_max{exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="UNKNOWN"} 0.0
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds summary
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/api/v1/accounts/{id}/statement"} 3798
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/api/v1/accounts/{id}/statement"} 2.754064571
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/health"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/health"} 0.110399099
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/metrics"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/metrics"} 0.023019807
+http_server_requests_seconds_count{error="none",exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="201",uri="/api/v1/accounts"} 280
+http_server_requests_seconds_sum{error="none",exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="201",uri="/api/v1/accounts"} 0.338425227
+http_server_requests_seconds_count{error="none",exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="201",uri="/api/v1/transfers"} 14805
+http_server_requests_seconds_sum{error="none",exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="201",uri="/api/v1/transfers"} 44.226034109
+# HELP http_server_requests_seconds_max  
+# TYPE http_server_requests_seconds_max gauge
+http_server_requests_seconds_max{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/api/v1/accounts/{id}/statement"} 0.015146017
+http_server_requests_seconds_max{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/health"} 0.0
+http_server_requests_seconds_max{error="none",exception="none",method="GET",outcome="SUCCESS",runtime="java-25-spring",status="200",uri="/metrics"} 0.023019807
+http_server_requests_seconds_max{error="none",exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="201",uri="/api/v1/accounts"} 0.004674961
+http_server_requests_seconds_max{error="none",exception="none",method="POST",outcome="SUCCESS",runtime="java-25-spring",status="201",uri="/api/v1/transfers"} 0.024857373
+# HELP jdbc_connections_max Maximum number of active connections that can be allocated at the same time.
+# TYPE jdbc_connections_max gauge
+jdbc_connections_max{name="dataSource",runtime="java-25-spring"} 25.0
+# HELP jdbc_connections_min Minimum number of idle connections in the pool.
+# TYPE jdbc_connections_min gauge
+jdbc_connections_min{name="dataSource",runtime="java-25-spring"} 25.0
+# HELP jvm_info JVM version info
+# TYPE jvm_info gauge
+jvm_info{runtime="OpenJDK Runtime Environment",vendor="Eclipse Adoptium",version="25.0.5.1+2-LTS"} 1
+# HELP jvm_buffer_count_buffers An estimate of the number of buffers in the pool
+# TYPE jvm_buffer_count_buffers gauge
+jvm_buffer_count_buffers{id="direct",runtime="java-25-spring"} 2.0
+jvm_buffer_count_buffers{id="mapped",runtime="java-25-spring"} 0.0
+jvm_buffer_count_buffers{id="mapped - 'non-volatile memory'",runtime="java-25-spring"} 0.0
+# HELP jvm_buffer_memory_used_bytes An estimate of the memory that the Java virtual machine is using for this buffer pool
+# TYPE jvm_buffer_memory_used_bytes gauge
+jvm_buffer_memory_used_bytes{id="direct",runtime="java-25-spring"} 4194305.0
+jvm_buffer_memory_used_bytes{id="mapped",runtime="java-25-spring"} 0.0
+jvm_buffer_memory_used_bytes{id="mapped - 'non-volatile memory'",runtime="java-25-spring"} 0.0
+# HELP jvm_buffer_total_capacity_bytes An estimate of the total capacity of the buffers in this pool
+# TYPE jvm_buffer_total_capacity_bytes gauge
+jvm_buffer_total_capacity_bytes{id="direct",runtime="java-25-spring"} 4194304.0
+jvm_buffer_total_capacity_bytes{id="mapped",runtime="java-25-spring"} 0.0
+jvm_buffer_total_capacity_bytes{id="mapped - 'non-volatile memory'",runtime="java-25-spring"} 0.0
+# HELP jvm_classes_loaded_classes The number of classes that are currently loaded in the Java virtual machine
+# TYPE jvm_classes_loaded_classes gauge
+jvm_classes_loaded_classes{runtime="java-25-spring"} 13872.0
+# HELP jvm_classes_unloaded_classes_total The number of classes unloaded in the Java virtual machine
+# TYPE jvm_classes_unloaded_classes_total counter
+jvm_classes_unloaded_classes_total{runtime="java-25-spring"} 5.0
+# HELP jvm_compilation_time_ms_total The approximate accumulated elapsed time spent in compilation
+# TYPE jvm_compilation_time_ms_total counter
+jvm_compilation_time_ms_total{compiler="HotSpot 64-Bit Tiered Compilers",runtime="java-25-spring"} 18077.0
+# HELP jvm_gc_concurrent_phase_time_seconds Time spent in concurrent phase
+# TYPE jvm_gc_concurrent_phase_time_seconds summary
+jvm_gc_concurrent_phase_time_seconds_count{action="end of GC cycle",cause="CodeCache GC Threshold",gc="ZGC Major Cycles",runtime="java-25-spring"} 1
+jvm_gc_concurrent_phase_time_seconds_sum{action="end of GC cycle",cause="CodeCache GC Threshold",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.174
+jvm_gc_concurrent_phase_time_seconds_count{action="end of GC cycle",cause="Metadata GC Threshold",gc="ZGC Major Cycles",runtime="java-25-spring"} 1
+jvm_gc_concurrent_phase_time_seconds_sum{action="end of GC cycle",cause="Metadata GC Threshold",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.526
+jvm_gc_concurrent_phase_time_seconds_count{action="end of GC cycle",cause="Proactive",gc="ZGC Major Cycles",runtime="java-25-spring"} 8
+jvm_gc_concurrent_phase_time_seconds_sum{action="end of GC cycle",cause="Proactive",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.865
+jvm_gc_concurrent_phase_time_seconds_count{action="end of GC cycle",cause="Warmup",gc="ZGC Major Cycles",runtime="java-25-spring"} 2
+jvm_gc_concurrent_phase_time_seconds_sum{action="end of GC cycle",cause="Warmup",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.274
+# HELP jvm_gc_concurrent_phase_time_seconds_max Time spent in concurrent phase
+# TYPE jvm_gc_concurrent_phase_time_seconds_max gauge
+jvm_gc_concurrent_phase_time_seconds_max{action="end of GC cycle",cause="CodeCache GC Threshold",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.174
+jvm_gc_concurrent_phase_time_seconds_max{action="end of GC cycle",cause="Metadata GC Threshold",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.0
+jvm_gc_concurrent_phase_time_seconds_max{action="end of GC cycle",cause="Proactive",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.114
+jvm_gc_concurrent_phase_time_seconds_max{action="end of GC cycle",cause="Warmup",gc="ZGC Major Cycles",runtime="java-25-spring"} 0.146
+# HELP jvm_gc_live_data_size_bytes Size of long-lived heap memory pool after reclamation
+# TYPE jvm_gc_live_data_size_bytes gauge
+jvm_gc_live_data_size_bytes{runtime="java-25-spring"} 8.1788928E7
+# HELP jvm_gc_max_data_size_bytes Max size of long-lived heap memory pool
+# TYPE jvm_gc_max_data_size_bytes gauge
+jvm_gc_max_data_size_bytes{runtime="java-25-spring"} 1.503657984E9
+# HELP jvm_gc_memory_allocated_bytes_total Incremented for an increase in the size of the (young) heap memory pool after one GC to before the next
+# TYPE jvm_gc_memory_allocated_bytes_total counter
+jvm_gc_memory_allocated_bytes_total{runtime="java-25-spring"} 2.457862144E9
+# HELP jvm_gc_memory_promoted_bytes_total Count of positive increases in the size of the old generation memory pool before GC to after GC
+# TYPE jvm_gc_memory_promoted_bytes_total counter
+jvm_gc_memory_promoted_bytes_total{runtime="java-25-spring"} 9.2274688E7
+# HELP jvm_gc_overhead An approximation of the percent of CPU time used by GC activities over the last lookback period or since monitoring began, whichever is shorter, in the range [0..1]
+# TYPE jvm_gc_overhead gauge
+jvm_gc_overhead{runtime="java-25-spring"} 0.0
+# HELP jvm_gc_pause_seconds Time spent in GC pause
+# TYPE jvm_gc_pause_seconds summary
+jvm_gc_pause_seconds_count{action="end of GC pause",cause="CodeCache GC Threshold",gc="ZGC Major Pauses",runtime="java-25-spring"} 5
+jvm_gc_pause_seconds_sum{action="end of GC pause",cause="CodeCache GC Threshold",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+jvm_gc_pause_seconds_count{action="end of GC pause",cause="Metadata GC Threshold",gc="ZGC Major Pauses",runtime="java-25-spring"} 5
+jvm_gc_pause_seconds_sum{action="end of GC pause",cause="Metadata GC Threshold",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+jvm_gc_pause_seconds_count{action="end of GC pause",cause="Proactive",gc="ZGC Major Pauses",runtime="java-25-spring"} 40
+jvm_gc_pause_seconds_sum{action="end of GC pause",cause="Proactive",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+jvm_gc_pause_seconds_count{action="end of GC pause",cause="Warmup",gc="ZGC Major Pauses",runtime="java-25-spring"} 10
+jvm_gc_pause_seconds_sum{action="end of GC pause",cause="Warmup",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+# HELP jvm_gc_pause_seconds_max Time spent in GC pause
+# TYPE jvm_gc_pause_seconds_max gauge
+jvm_gc_pause_seconds_max{action="end of GC pause",cause="CodeCache GC Threshold",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+jvm_gc_pause_seconds_max{action="end of GC pause",cause="Metadata GC Threshold",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+jvm_gc_pause_seconds_max{action="end of GC pause",cause="Proactive",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+jvm_gc_pause_seconds_max{action="end of GC pause",cause="Warmup",gc="ZGC Major Pauses",runtime="java-25-spring"} 0.0
+# HELP jvm_memory_committed_bytes The amount of memory in bytes that is committed for the Java virtual machine to use
+# TYPE jvm_memory_committed_bytes gauge
+jvm_memory_committed_bytes{area="heap",id="ZGC Old Generation",runtime="java-25-spring"} 8.1788928E7
+jvm_memory_committed_bytes{area="heap",id="ZGC Young Generation",runtime="java-25-spring"} 3.7748736E8
+jvm_memory_committed_bytes{area="nonheap",id="CodeCache",runtime="java-25-spring"} 2.2740992E7
+jvm_memory_committed_bytes{area="nonheap",id="Compressed Class Space",runtime="java-25-spring"} 6225920.0
+jvm_memory_committed_bytes{area="nonheap",id="Metaspace",runtime="java-25-spring"} 3.5127296E7
+# HELP jvm_memory_max_bytes The maximum amount of memory in bytes that can be used for memory management
+# TYPE jvm_memory_max_bytes gauge
+jvm_memory_max_bytes{area="heap",id="ZGC Old Generation",runtime="java-25-spring"} 1.503657984E9
+jvm_memory_max_bytes{area="heap",id="ZGC Young Generation",runtime="java-25-spring"} 1.503657984E9
+jvm_memory_max_bytes{area="nonheap",id="CodeCache",runtime="java-25-spring"} 5.0331648E7
+jvm_memory_max_bytes{area="nonheap",id="Compressed Class Space",runtime="java-25-spring"} 1.073741824E9
+jvm_memory_max_bytes{area="nonheap",id="Metaspace",runtime="java-25-spring"} -1.0
+# HELP jvm_memory_usage_after_gc The percentage of long-lived heap pool used after the last GC event, in the range [0..1]
+# TYPE jvm_memory_usage_after_gc gauge
+jvm_memory_usage_after_gc{area="heap",pool="long-lived",runtime="java-25-spring"} 0.05439330543933055
+# HELP jvm_memory_used_bytes The amount of used memory
+# TYPE jvm_memory_used_bytes gauge
+jvm_memory_used_bytes{area="heap",id="ZGC Old Generation",runtime="java-25-spring"} 8.1788928E7
+jvm_memory_used_bytes{area="heap",id="ZGC Young Generation",runtime="java-25-spring"} 1.4680064E8
+jvm_memory_used_bytes{area="nonheap",id="CodeCache",runtime="java-25-spring"} 9845376.0
+jvm_memory_used_bytes{area="nonheap",id="Compressed Class Space",runtime="java-25-spring"} 5934832.0
+jvm_memory_used_bytes{area="nonheap",id="Metaspace",runtime="java-25-spring"} 3.4471128E7
+# HELP jvm_threads_daemon_threads The current number of live daemon threads
+# TYPE jvm_threads_daemon_threads gauge
+jvm_threads_daemon_threads{runtime="java-25-spring"} 17.0
+# HELP jvm_threads_live_threads The current number of live threads including both daemon and non-daemon threads
+# TYPE jvm_threads_live_threads gauge
+jvm_threads_live_threads{runtime="java-25-spring"} 21.0
+# HELP jvm_threads_peak_threads The peak live thread count since the Java virtual machine started or peak was reset
+# TYPE jvm_threads_peak_threads gauge
+jvm_threads_peak_threads{runtime="java-25-spring"} 22.0
+# HELP jvm_threads_started_threads_total The total number of application threads started in the JVM
+# TYPE jvm_threads_started_threads_total counter
+jvm_threads_started_threads_total{runtime="java-25-spring"} 25.0
+# HELP jvm_threads_states_threads The current number of threads
+# TYPE jvm_threads_states_threads gauge
+jvm_threads_states_threads{runtime="java-25-spring",state="blocked"} 0.0
+jvm_threads_states_threads{runtime="java-25-spring",state="new"} 0.0
+jvm_threads_states_threads{runtime="java-25-spring",state="runnable"} 10.0
+jvm_threads_states_threads{runtime="java-25-spring",state="terminated"} 0.0
+jvm_threads_states_threads{runtime="java-25-spring",state="timed-waiting"} 7.0
+jvm_threads_states_threads{runtime="java-25-spring",state="waiting"} 4.0
+# HELP lettuce_command_completion_seconds Latency between command send and command completion (complete response received
+# TYPE lettuce_command_completion_seconds summary
+lettuce_command_completion_seconds_count{command="CLIENT",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 2
+lettuce_command_completion_seconds_sum{command="CLIENT",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.003341753
+lettuce_command_completion_seconds_count{command="GET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 26174
+lettuce_command_completion_seconds_sum{command="GET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 1.610646075
+lettuce_command_completion_seconds_count{command="HELLO",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 1
+lettuce_command_completion_seconds_sum{command="HELLO",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.006967903
+lettuce_command_completion_seconds_count{command="INCR",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 14805
+lettuce_command_completion_seconds_sum{command="INCR",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.726421498
+lettuce_command_completion_seconds_count{command="PEXPIRE",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 280
+lettuce_command_completion_seconds_sum{command="PEXPIRE",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.036561921
+lettuce_command_completion_seconds_count{command="SET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 14841
+lettuce_command_completion_seconds_sum{command="SET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.924767182
+# HELP lettuce_command_completion_seconds_max Latency between command send and command completion (complete response received
+# TYPE lettuce_command_completion_seconds_max gauge
+lettuce_command_completion_seconds_max{command="CLIENT",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.0
+lettuce_command_completion_seconds_max{command="GET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.002838215
+lettuce_command_completion_seconds_max{command="HELLO",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.0
+lettuce_command_completion_seconds_max{command="INCR",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.00253628
+lettuce_command_completion_seconds_max{command="PEXPIRE",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 1.11328E-4
+lettuce_command_completion_seconds_max{command="SET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 9.04473E-4
+# HELP lettuce_command_firstresponse_seconds Latency between command send and first response (first response received)
+# TYPE lettuce_command_firstresponse_seconds summary
+lettuce_command_firstresponse_seconds_count{command="CLIENT",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 2
+lettuce_command_firstresponse_seconds_sum{command="CLIENT",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.003258097
+lettuce_command_firstresponse_seconds_count{command="GET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 26174
+lettuce_command_firstresponse_seconds_sum{command="GET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 1.573816564
+lettuce_command_firstresponse_seconds_count{command="HELLO",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 1
+lettuce_command_firstresponse_seconds_sum{command="HELLO",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.00385857
+lettuce_command_firstresponse_seconds_count{command="INCR",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 14805
+lettuce_command_firstresponse_seconds_sum{command="INCR",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.715466998
+lettuce_command_firstresponse_seconds_count{command="PEXPIRE",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 280
+lettuce_command_firstresponse_seconds_sum{command="PEXPIRE",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.032481087
+lettuce_command_firstresponse_seconds_count{command="SET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 14841
+lettuce_command_firstresponse_seconds_sum{command="SET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.909431464
+# HELP lettuce_command_firstresponse_seconds_max Latency between command send and first response (first response received)
+# TYPE lettuce_command_firstresponse_seconds_max gauge
+lettuce_command_firstresponse_seconds_max{command="CLIENT",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.0
+lettuce_command_firstresponse_seconds_max{command="GET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.002837804
+lettuce_command_firstresponse_seconds_max{command="HELLO",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.0
+lettuce_command_firstresponse_seconds_max{command="INCR",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 0.002535719
+lettuce_command_firstresponse_seconds_max{command="PEXPIRE",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 1.10247E-4
+lettuce_command_firstresponse_seconds_max{command="SET",local="local:any",remote="redis/172.18.0.5:6379",runtime="java-25-spring"} 9.04082E-4
+# HELP logback_events_total Number of log events that were enabled by the effective log level
+# TYPE logback_events_total counter
+logback_events_total{level="debug",runtime="java-25-spring"} 0.0
+logback_events_total{level="error",runtime="java-25-spring"} 0.0
+logback_events_total{level="info",runtime="java-25-spring"} 8.0
+logback_events_total{level="trace",runtime="java-25-spring"} 0.0
+logback_events_total{level="warn",runtime="java-25-spring"} 1.0
+# HELP process_cpu_time_ns_total The "cpu time" used by the Java Virtual Machine process
+# TYPE process_cpu_time_ns_total counter
+process_cpu_time_ns_total{runtime="java-25-spring"} 3.981E10
+# HELP process_cpu_usage The "recent cpu usage" for the Java Virtual Machine process
+# TYPE process_cpu_usage gauge
+process_cpu_usage{runtime="java-25-spring"} 0.05635313531353135
+# HELP process_files_max_files The maximum file descriptor count
+# TYPE process_files_max_files gauge
+process_files_max_files{runtime="java-25-spring"} 65536.0
+# HELP process_files_open_files The open file descriptor count
+# TYPE process_files_open_files gauge
+process_files_open_files{runtime="java-25-spring"} 121.0
+# HELP process_start_time_seconds Start time of the process since unix epoch.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds{runtime="java-25-spring"} 1.797021072771E9
+# HELP process_uptime_seconds The uptime of the Java virtual machine
+# TYPE process_uptime_seconds gauge
+process_uptime_seconds{runtime="java-25-spring"} 183.967
+# HELP system_cpu_count The number of processors available to the Java virtual machine
+# TYPE system_cpu_count gauge
+system_cpu_count{runtime="java-25-spring"} 2.0
+# HELP system_cpu_usage The "recent cpu usage" of the system the application is running in
+# TYPE system_cpu_usage gauge
+system_cpu_usage{runtime="java-25-spring"} 0.056363110561056105
+# HELP system_load_average_1m The sum of the number of runnable entities queued to available processors and the number of runnable entities running on the available processors averaged over a period of time
+# TYPE system_load_average_1m gauge
+system_load_average_1m{runtime="java-25-spring"} 0.44921875
+# HELP tasks_scheduled_execution_active_seconds  
+# TYPE tasks_scheduled_execution_active_seconds summary
+tasks_scheduled_execution_active_seconds_count{code_function="pollAndPublish",code_namespace="com.fintech.ledger.service.OutboxPublisher",exception="none",outcome="UNKNOWN",runtime="java-25-spring"} 0
+tasks_scheduled_execution_active_seconds_sum{code_function="pollAndPublish",code_namespace="com.fintech.ledger.service.OutboxPublisher",exception="none",outcome="UNKNOWN",runtime="java-25-spring"} 0.0
+# HELP tasks_scheduled_execution_active_seconds_max  
+# TYPE tasks_scheduled_execution_active_seconds_max gauge
+tasks_scheduled_execution_active_seconds_max{code_function="pollAndPublish",code_namespace="com.fintech.ledger.service.OutboxPublisher",exception="none",outcome="UNKNOWN",runtime="java-25-spring"} 0.0
+# HELP tasks_scheduled_execution_seconds  
+# TYPE tasks_scheduled_execution_seconds summary
+tasks_scheduled_execution_seconds_count{code_function="pollAndPublish",code_namespace="com.fintech.ledger.service.OutboxPublisher",error="none",exception="none",outcome="SUCCESS",runtime="java-25-spring"} 896
+tasks_scheduled_execution_seconds_sum{code_function="pollAndPublish",code_namespace="com.fintech.ledger.service.OutboxPublisher",error="none",exception="none",outcome="SUCCESS",runtime="java-25-spring"} 2.829173283
+# HELP tasks_scheduled_execution_seconds_max  
+# TYPE tasks_scheduled_execution_seconds_max gauge
+tasks_scheduled_execution_seconds_max{code_function="pollAndPublish",code_namespace="com.fintech.ledger.service.OutboxPublisher",error="none",exception="none",outcome="SUCCESS",runtime="java-25-spring"} 0.019343722
+# HELP tomcat_sessions_active_current_sessions  
+# TYPE tomcat_sessions_active_current_sessions gauge
+tomcat_sessions_active_current_sessions{runtime="java-25-spring"} 0.0
+# HELP tomcat_sessions_active_max_sessions  
+# TYPE tomcat_sessions_active_max_sessions gauge
+tomcat_sessions_active_max_sessions{runtime="java-25-spring"} 0.0
+# HELP tomcat_sessions_alive_max_seconds  
+# TYPE tomcat_sessions_alive_max_seconds gauge
+tomcat_sessions_alive_max_seconds{runtime="java-25-spring"} 0.0
+# HELP tomcat_sessions_created_sessions_total  
+# TYPE tomcat_sessions_created_sessions_total counter
+tomcat_sessions_created_sessions_total{runtime="java-25-spring"} 0.0
+# HELP tomcat_sessions_expired_sessions_total  
+# TYPE tomcat_sessions_expired_sessions_total counter
+tomcat_sessions_expired_sessions_total{runtime="java-25-spring"} 0.0
+# HELP tomcat_sessions_rejected_sessions_total  
+# TYPE tomcat_sessions_rejected_sessions_total counter
+tomcat_sessions_rejected_sessions_total{runtime="java-25-spring"} 0.0

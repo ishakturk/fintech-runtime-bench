@@ -1,0 +1,7 @@
+{
+  "target_messages": 400000,
+  "processed_messages": 400000,
+  "drain_seconds": 2.25,
+  "messages_per_second": 161463.48,
+  "completed": true
+}
