@@ -1,0 +1,62 @@
+server:
+  port: ${PORT:8080}
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+    accept-count: 200
+
+spring:
+  application:
+    name: java-8-spring-ledger
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:fintech}
+    username: ${DB_USER:fintech}
+    password: ${DB_PASSWORD:fintech}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: ledger-hikari
+      maximum-pool-size: ${DB_MAX_CONNS:25}
+      minimum-idle: 5
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 600000
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 2000ms
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: prometheus
+      path-mapping:
+        prometheus: metrics
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      runtime: ${RUNTIME_NAME:java-8-spring}
+
+app:
+  runtime-name: ${RUNTIME_NAME:java-8-spring}
+  mode: ${APP_MODE:api}
+  sanctions-file: ${SANCTIONS_FILE:/data/sanctions_watchlist.csv}
+  risk-velocity-limit: ${RISK_VELOCITY_LIMIT:50}
+  outbox-enabled: ${OUTBOX_ENABLED:true}
+  kafka-brokers: ${KAFKA_BROKERS:redpanda:9092}
+  kafka-group-id: ${KAFKA_GROUP_ID:clearing-worker}
+
+logging:
+  level:
+    root: INFO
+    com.fintech.ledger: INFO
+    org.apache.kafka: WARN
