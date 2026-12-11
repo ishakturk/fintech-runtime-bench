@@ -504,9 +504,19 @@ def update_readme(section_md: str):
     README_PATH.write_text(new_text, encoding="utf-8")
 
 
+def load_meta() -> dict:
+    meta = load_json(RAW_DIR / "build_and_survival.json", {}) or {}
+    for mp in sorted(RAW_DIR.glob("meta_*.json")):
+        entry = load_json(mp, {})
+        if entry and "stack" in entry:
+            s = entry.pop("stack")
+            meta[s] = entry
+    return meta
+
+
 def main():
     env = load_json(RAW_DIR / "environment.json", {})
-    meta = load_json(RAW_DIR / "build_and_survival.json", {})
+    meta = load_meta()
     p512 = collect_profile_data("512m_1vcpu")
     p2g  = collect_profile_data("2g_2vcpu")
 

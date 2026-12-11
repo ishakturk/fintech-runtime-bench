@@ -26,15 +26,25 @@ permissions:
   pull-requests: write
 
 jobs:
-  benchmark:
-    name: Execute 5-Stack Benchmark Matrix (Linux Docker)
+  benchmark-stack:
+    name: Benchmark (${{ matrix.stack }})
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        stack:
+          - java-8-spring
+          - java-21-spring
+          - java-25-spring
+          - go-service
+          - rust-service
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run Full 5-Stack Benchmark Matrix (W1-W5 across 512MB & 2GB)
+      - name: Run W1-W5 Benchmark Matrix for ${{ matrix.stack }}
         env:
+          STACKS: ${{ matrix.stack }}
           STEADY_RUNS: ${{ github.event.inputs.steady_runs }}
           W1_RATE: ${{ github.event.inputs.w1_rate }}
           W5_MESSAGES: ${{ github.event.inputs.w5_messages }}
@@ -42,20 +52,55 @@ jobs:
           chmod +x benchmarks/run_benchmarks.sh
           ./benchmarks/run_benchmarks.sh
 
-      - name: Generate Publication-Grade Charts & Executive FinOps Report
+      - name: Upload Raw Results for ${{ matrix.stack }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ matrix.stack }}
+          path: results/raw/
+
+  generate-report:
+    name: Generate Publication-Grade Charts & FinOps Report
+    needs: [benchmark-stack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download All 5 Stack Raw Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: results/raw
+          merge-multiple: true
+
+      - name: Merge per-stack build_and_survival.json
+        run: |
+          python3 -c '
+          import glob, json, pathlib
+          raw = pathlib.Path("results/raw")
+          merged = {}
+          for p in sorted(raw.glob("meta_*.json")):
+              d = json.loads(p.read_text())
+              s = d.pop("stack")
+              merged[s] = d
+          (raw / "build_and_survival.json").write_text(json.dumps(merged, indent=2))
+          print("Merged metadata for stacks:", list(merged.keys()))
+          '
+
+      - name: Run Automated Evaluation & Chart Generator
         run: |
           docker build -t frb-analyzer -f analysis/Dockerfile analysis/
           docker run --rm -v "${{ github.workspace }}:/work" frb-analyzer
 
-      - name: Upload Benchmark Results Artifact
+      - name: Upload Complete Benchmark Report Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: fintech-benchmark-results
+          name: fintech-benchmark-report
           path: |
             results/
             docs/BENCHMARK_REPORT.md
 
-      - name: Open PR with Real Benchmark Results, Charts & Report
+      - name: Push Results Branch & Open PR
         if: ${{ github.event.inputs.commit_results == true }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -71,4 +116,4 @@ jobs:
             --base main \
             --head "${BRANCH}" \
             --title "bench(results): verified 5-stack benchmark results, charts & FinOps report" \
-            --body "Automated execution of the full W1–W5 benchmark matrix across Java 8, Java 21, Java 25, Go 1.24, and Rust on clean Linux hardware.\n\nCloses #9" || echo "Branch ${BRANCH} pushed; create PR via gh CLI."
+            --body "Automated parallel 5-stack execution of W1–W5 across Java 8, Java 21, Java 25, Go 1.24, and Rust on clean Linux runners.\n\nCloses #9" || echo "Branch ${BRANCH} pushed."
