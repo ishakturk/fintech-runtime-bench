@@ -1,0 +1,93 @@
+# Service overlay for running any of the 5 payment core stacks under identical resource caps.
+# Usage:
+#   SERVICE_CPUS=1.0 SERVICE_MEM=512m docker compose -f infra/docker-compose.yml -f infra/docker-compose.services.yml --profile java25 up -d --build
+
+x-common-env: &common-env
+  PORT: "8080"
+  APP_MODE: "${APP_MODE:-api}"
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  DB_NAME: "fintech"
+  DB_USER: "fintech"
+  DB_PASSWORD: "fintech"
+  DB_MAX_CONNS: "25"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  KAFKA_BROKERS: "redpanda:9092"
+  KAFKA_GROUP_ID: "${KAFKA_GROUP_ID:-clearing-worker}"
+  SANCTIONS_FILE: "/data/sanctions_watchlist.csv"
+  RISK_VELOCITY_LIMIT: "${RISK_VELOCITY_LIMIT:-50}"
+  OUTBOX_ENABLED: "${OUTBOX_ENABLED:-true}"
+
+x-common-service: &common-service
+  ports:
+    - "8080:8080"
+  volumes:
+    - sanctions_data:/data:ro
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    redpanda-init:
+      condition: service_completed_successfully
+    sanctions-init:
+      condition: service_completed_successfully
+  cpus: ${SERVICE_CPUS:-1.0}
+  mem_limit: ${SERVICE_MEM:-512m}
+  memswap_limit: ${SERVICE_MEM:-512m}
+  networks:
+    frb-net:
+      aliases:
+        - payment-service
+
+services:
+  java-8-spring:
+    <<: *common-service
+    profiles: ["java8"]
+    container_name: frb-java-8-spring
+    build:
+      context: ../services/java-8-spring
+    environment:
+      <<: *common-env
+      RUNTIME_NAME: "java-8-spring"
+
+  java-21-spring:
+    <<: *common-service
+    profiles: ["java21"]
+    container_name: frb-java-21-spring
+    build:
+      context: ../services/java-21-spring
+    environment:
+      <<: *common-env
+      RUNTIME_NAME: "java-21-spring"
+
+  java-25-spring:
+    <<: *common-service
+    profiles: ["java25"]
+    container_name: frb-java-25-spring
+    build:
+      context: ../services/java-25-spring
+    environment:
+      <<: *common-env
+      RUNTIME_NAME: "java-25-spring"
+
+  go-service:
+    <<: *common-service
+    profiles: ["go"]
+    container_name: frb-go-service
+    build:
+      context: ../services/go-service
+    environment:
+      <<: *common-env
+      RUNTIME_NAME: "go-service"
+
+  rust-service:
+    <<: *common-service
+    profiles: ["rust"]
+    container_name: frb-rust-service
+    build:
+      context: ../services/rust-service
+    environment:
+      <<: *common-env
+      RUNTIME_NAME: "rust-service"
