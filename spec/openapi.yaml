@@ -1,0 +1,396 @@
+openapi: 3.1.0
+info:
+  title: FinTech Runtime Bench — Payment & Double-Entry Ledger API
+  version: 1.0.0
+  description: >
+    Shared contract implemented identically across Java 8, Java 21, Java 25, Go, and Rust.
+    All monetary values are exact decimal strings with 2 decimal places; FX rates have 6 decimal places.
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /health:
+    get:
+      summary: Liveness and readiness check
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, runtime, sanctions_loaded]
+                properties:
+                  status:
+                    type: string
+                    enum: [UP]
+                  runtime:
+                    type: string
+                    example: java-25-spring
+                  sanctions_loaded:
+                    type: integer
+                    example: 50000
+
+  /metrics:
+    get:
+      summary: Prometheus metrics endpoint
+      responses:
+        '200':
+          description: Prometheus exposition text format
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /api/v1/accounts:
+    post:
+      summary: Create a customer bank account with optional initial balance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAccountRequest'
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/transfers:
+    post:
+      summary: Execute an idempotent multi-currency double-entry transfer with inline sanctions & risk checks
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransferRequest'
+      responses:
+        '201':
+          description: Transfer settled (APPROVE or REVIEW)
+          headers:
+            X-Idempotency-Replayed:
+              schema:
+                type: string
+                enum: ['true', 'false']
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+        '400':
+          description: Missing Idempotency-Key or invalid payload
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Insufficient funds or blocked by sanctions/risk engine
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/TransferResponse'
+                  - $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/accounts/{id}/statement:
+    get:
+      summary: Retrieve account balance and paginated ledger entries
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 20
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+      responses:
+        '200':
+          description: Account statement
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementResponse'
+        '404':
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/reconciliation/run:
+    post:
+      summary: Run in-memory End-of-Day double-entry reconciliation across accounts and ledger entries
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                max_entries:
+                  type: integer
+                  minimum: 1
+                  maximum: 500000
+                  default: 200000
+      responses:
+        '200':
+          description: Reconciliation completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconciliationResponse'
+
+components:
+  schemas:
+    Currency:
+      type: string
+      enum: [USD, EUR, GBP, TRY]
+
+    CreateAccountRequest:
+      type: object
+      required: [owner_name, currency, initial_balance]
+      properties:
+        owner_name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        iban:
+          type: string
+          description: Optional; auto-generated if omitted
+        currency:
+          $ref: '#/components/schemas/Currency'
+        initial_balance:
+          type: string
+          pattern: '^\d+(\.\d{1,2})?$'
+          example: '1000.00'
+        risk_tier:
+          type: string
+          enum: [STANDARD, HIGH, VIP]
+          default: STANDARD
+
+    AccountResponse:
+      type: object
+      required: [id, owner_name, iban, currency, balance, risk_tier, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        owner_name:
+          type: string
+        iban:
+          type: string
+        currency:
+          $ref: '#/components/schemas/Currency'
+        balance:
+          type: string
+          example: '1000.00'
+        risk_tier:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    CreateTransferRequest:
+      type: object
+      required: [from_account_id, to_account_id, amount]
+      properties:
+        from_account_id:
+          type: string
+          format: uuid
+        to_account_id:
+          type: string
+          format: uuid
+        amount:
+          type: string
+          pattern: '^\d+(\.\d{1,2})?$'
+          example: '250.00'
+        counterparty_name:
+          type: string
+        description:
+          type: string
+
+    TransferResponse:
+      type: object
+      required:
+        - transfer_id
+        - idempotency_key
+        - from_account_id
+        - to_account_id
+        - source_currency
+        - target_currency
+        - amount
+        - fee
+        - fx_rate
+        - target_amount
+        - status
+        - risk_score
+        - risk_decision
+        - created_at
+      properties:
+        transfer_id:
+          type: string
+          format: uuid
+        idempotency_key:
+          type: string
+        from_account_id:
+          type: string
+          format: uuid
+        to_account_id:
+          type: string
+          format: uuid
+        source_currency:
+          $ref: '#/components/schemas/Currency'
+        target_currency:
+          $ref: '#/components/schemas/Currency'
+        amount:
+          type: string
+          example: '250.00'
+        fee:
+          type: string
+          example: '1.62'
+        fx_rate:
+          type: string
+          example: '0.920000'
+        target_amount:
+          type: string
+          example: '230.00'
+        status:
+          type: string
+          enum: [SETTLED, FLAGGED_SETTLED, BLOCKED]
+        risk_score:
+          type: integer
+          minimum: 0
+          maximum: 100
+        risk_decision:
+          type: string
+          enum: [APPROVE, REVIEW, BLOCK]
+        reason:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    LedgerEntryItem:
+      type: object
+      required: [id, account_id, entry_type, leg_type, currency, amount, created_at]
+      properties:
+        id:
+          type: integer
+        transfer_id:
+          type: [string, 'null']
+          format: uuid
+        account_id:
+          type: string
+          format: uuid
+        entry_type:
+          type: string
+          enum: [DEBIT, CREDIT]
+        leg_type:
+          type: string
+          enum: [OPENING, PRINCIPAL, FEE, FX_BRIDGE]
+        currency:
+          $ref: '#/components/schemas/Currency'
+        amount:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    StatementResponse:
+      type: object
+      required: [account, entries, total_entries, limit, offset]
+      properties:
+        account:
+          $ref: '#/components/schemas/AccountResponse'
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerEntryItem'
+        total_entries:
+          type: integer
+        limit:
+          type: integer
+        offset:
+          type: integer
+
+    CurrencySummary:
+      type: object
+      required: [currency, total_debits, total_credits, balanced, entry_count]
+      properties:
+        currency:
+          $ref: '#/components/schemas/Currency'
+        total_debits:
+          type: string
+        total_credits:
+          type: string
+        balanced:
+          type: boolean
+        entry_count:
+          type: integer
+
+    ReconciliationResponse:
+      type: object
+      required: [entries_processed, accounts_checked, all_balanced, mismatched_accounts, currencies, duration_ms]
+      properties:
+        entries_processed:
+          type: integer
+        accounts_checked:
+          type: integer
+        all_balanced:
+          type: boolean
+        mismatched_accounts:
+          type: integer
+        currencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/CurrencySummary'
+        duration_ms:
+          type: integer
+
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: INSUFFICIENT_FUNDS
+        message:
+          type: string

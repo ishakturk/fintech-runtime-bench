@@ -36,3 +36,4 @@ venv/
 .env.local
 *.log
 results/tmp/
+spec/sanctions/sanctions_watchlist.csv
