@@ -1,6 +1,9 @@
 use std::collections::{BTreeMap, HashMap};
 use std::str::FromStr;
-use std::sync::Arc;
+use std::sync::{
+    atomic::{AtomicUsize, Ordering},
+    Arc,
+};
 use std::time::Instant;
 
 use axum::{
@@ -11,7 +14,7 @@ use axum::{
     Json,
 };
 use chrono::{DateTime, Utc};
-use redis::{aio::ConnectionManager, AsyncCommands};
+use redis::{aio::MultiplexedConnection, AsyncCommands};
 use rust_decimal::Decimal;
 use rust_decimal_macros::dec;
 use serde::Deserialize;
@@ -42,10 +45,30 @@ const MAX_RECON_ENTRIES: i64 = 500_000;
 
 static HEADER_IDEM_REPLAYED: HeaderName = HeaderName::from_static("x-idempotency-replayed");
 
+#[derive(Clone)]
+pub struct RedisPool {
+    conns: Arc<Vec<MultiplexedConnection>>,
+    next: Arc<AtomicUsize>,
+}
+
+impl RedisPool {
+    pub fn new(conns: Vec<MultiplexedConnection>) -> Self {
+        Self {
+            conns: Arc::new(conns),
+            next: Arc::new(AtomicUsize::new(0)),
+        }
+    }
+
+    pub fn get(&self) -> MultiplexedConnection {
+        let idx = self.next.fetch_add(1, Ordering::Relaxed) % self.conns.len();
+        self.conns[idx].clone()
+    }
+}
+
 pub struct AppState {
     pub config: Config,
     pub db: Option<PgPool>,
-    pub redis: Option<ConnectionManager>,
+    pub redis: Option<RedisPool>,
     pub sanctions: Arc<SanctionsIndex>,
     pub metrics: Arc<Metrics>,
 }
@@ -57,7 +80,7 @@ impl AppState {
             .ok_or_else(|| AppError::internal("Database pool is not initialized in this mode"))
     }
 
-    fn redis(&self) -> Result<ConnectionManager, AppError> {
+    fn redis(&self) -> Result<RedisPool, AppError> {
         self.redis
             .clone()
             .ok_or_else(|| AppError::internal("Redis connection is not initialized in this mode"))
@@ -920,10 +943,10 @@ fn is_unique_violation(err: &sqlx::Error) -> bool {
 }
 
 async fn get_cached_idempotency(
-    redis_conn: &ConnectionManager,
+    redis_pool: &RedisPool,
     idem_key: &str,
 ) -> Option<CachedIdempotencyResponse> {
-    let mut conn = redis_conn.clone();
+    let mut conn = redis_pool.get();
     let key = format!("idem:{idem_key}");
     match conn.get::<_, Option<String>>(&key).await {
         Ok(Some(raw)) => serde_json::from_str::<CachedIdempotencyResponse>(&raw).ok(),
@@ -936,7 +959,7 @@ async fn get_cached_idempotency(
 }
 
 async fn cache_idempotency(
-    redis_conn: &ConnectionManager,
+    redis_pool: &RedisPool,
     idem_key: &str,
     status: u16,
     body: &serde_json::Value,
@@ -946,7 +969,7 @@ async fn cache_idempotency(
         body: body.clone(),
     };
     if let Ok(serialized) = serde_json::to_string(&payload) {
-        let mut conn = redis_conn.clone();
+        let mut conn = redis_pool.get();
         let key = format!("idem:{idem_key}");
         if let Err(err) = conn.set_ex::<_, _, ()>(&key, serialized, IDEM_TTL_SECONDS).await {
             tracing::warn!(error = %err, key = %key, "Redis SETEX failed for idempotency key");
@@ -968,7 +991,7 @@ async fn fetch_existing_transfer_tx(
 
 async fn replay_from_db(
     pool: &PgPool,
-    redis_conn: &ConnectionManager,
+    redis_pool: &RedisPool,
     idem_key: &str,
 ) -> Result<Response, AppError> {
     let existing: Option<StoredTransferReplay> = sqlx::query_as(
@@ -987,18 +1010,18 @@ async fn replay_from_db(
         .response_body
         .map(|j| j.0)
         .unwrap_or_else(|| serde_json::json!({}));
-    cache_idempotency(redis_conn, idem_key, status_u16, &body).await;
+    cache_idempotency(redis_pool, idem_key, status_u16, &body).await;
     Ok(build_transfer_response(status_u16, body, true))
 }
 
 async fn get_fx_rate(
     pool: &PgPool,
-    redis_conn: &ConnectionManager,
+    redis_pool: &RedisPool,
     source_currency: &str,
     target_currency: &str,
 ) -> Result<Decimal, AppError> {
     let cache_key = format!("fx:{source_currency}:{target_currency}");
-    let mut conn = redis_conn.clone();
+    let mut conn = redis_pool.get();
 
     if let Ok(Some(cached_str)) = conn.get::<_, Option<String>>(&cache_key).await {
         if let Ok(rate) = Decimal::from_str(cached_str.trim()) {
@@ -1034,8 +1057,8 @@ async fn get_fx_rate(
     Ok(rounded)
 }
 
-async fn increment_velocity(redis_conn: &ConnectionManager, account_id: Uuid) -> i64 {
-    let mut conn = redis_conn.clone();
+async fn increment_velocity(redis_pool: &RedisPool, account_id: Uuid) -> i64 {
+    let mut conn = redis_pool.get();
     let key = format!("vel:{account_id}");
     match conn.incr::<_, _, i64>(&key, 1i64).await {
         Ok(count) => {

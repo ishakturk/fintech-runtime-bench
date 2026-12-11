@@ -41,10 +41,10 @@ STACK_COLORS = {k: col for k, _, col in STACKS}
 FARGATE_VCPU_HR = 0.04048
 FARGATE_GB_HR   = 0.004445
 HOURS_PER_MONTH = 730.0
-# Target corporate workload: 100M multi-currency transfers/month with 3x peak-to-avg headroom
-TARGET_MONTHLY_TX = 100_000_000
+# Target Tier-1 FinTech / Bank scale: 1 Billion multi-currency transfers/month with 3x peak-to-avg headroom
+TARGET_MONTHLY_TX = 1_000_000_000
 PEAK_MULTIPLIER = 3.0
-PEAK_RPS_REQUIRED = (TARGET_MONTHLY_TX / (30.0 * 86400.0)) * PEAK_MULTIPLIER  # ~115.7 req/s peak
+PEAK_RPS_REQUIRED = (TARGET_MONTHLY_TX / (30.0 * 86400.0)) * PEAK_MULTIPLIER  # ~1,157.4 req/s peak
 
 
 def load_json(path: Path, default=None):
@@ -296,14 +296,14 @@ def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
     fig.savefig(CHARTS_DIR / "01_latency_percentiles.png")
     plt.close(fig)
 
-    # 2. 60s Cold-Start & Warmup Decay Curve (W2)
+    # 2. 60s Cold-Start & Warmup Decay Curve (W2 — 2GB Production Core)
     fig, ax = plt.subplots(figsize=(11, 5.2), dpi=200)
     ts = [i * 5 + 2.5 for i in range(12)]
     for s_id, lbl, col in STACKS:
-        vals = p512[s_id]["w2"]["warmup_p99"]
+        vals = p2g[s_id]["w2"]["warmup_p99"]
         if any(v > 0 for v in vals):
             ax.plot(ts, vals, marker="o", linewidth=2.4, label=lbl.replace("\n", " "), color=col)
-    style_ax(ax, "W2 Payday Burst: 60s Warmup p99 Latency Curve (1 vCPU / 512MB)", "p99 Latency (ms, lower is better)")
+    style_ax(ax, "W2 Payday Burst: 60s Warmup p99 Latency Curve (2 vCPU / 2GB Production Core)", "p99 Latency (ms, lower is better)")
     ax.set_xlabel("Seconds Since Cold Container Start", color="#CBD5E1")
     ax.set_xticks([i * 5 for i in range(13)])
     ax.legend(facecolor="#0F172A", edgecolor="#334155", labelcolor="#F8FAFC")
@@ -311,19 +311,18 @@ def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
     fig.savefig(CHARTS_DIR / "02_warmup_decay_curve.png")
     plt.close(fig)
 
-    # 3. Memory Footprint Staircase (W1 Steady vs W4 EOD 100k vs W5 Kafka Drain)
-    fig, ax = plt.subplots(figsize=(11, 5.5), dpi=200)
+    # 3. Memory Footprint Staircase (2GB Production Core — W1 Steady vs W4 EOD 100k vs W5 Kafka Drain)
+    fig, ax = plt.subplots(figsize=(11.5, 5.5), dpi=200)
     w = 0.25
-    m_w1 = [p512[s]["w1"]["mem_peak_mib"] for s in stack_ids]
-    m_w4 = [p512[s]["w4"]["mem_peak_mib"] for s in stack_ids]
-    m_w5 = [p512[s]["w5"]["mem_peak_mib"] for s in stack_ids]
+    m_w1 = [p2g[s]["w1"]["mem_peak_mib"] for s in stack_ids]
+    m_w4 = [p2g[s]["w4"]["mem_peak_mib"] for s in stack_ids]
+    m_w5 = [p2g[s]["w5"]["mem_peak_mib"] for s in stack_ids]
     b1 = ax.bar(x - w, m_w1, w, label="W1 Steady Payments (Peak RSS)", color="#38BDF8")
     b2 = ax.bar(x,     m_w4, w, label="W4 EOD 100k Reconciliation (Peak RSS)", color="#F59E0B")
     b3 = ax.bar(x + w, m_w5, w, label="W5 200k Kafka Drain (Peak RSS)", color="#10B981")
-    style_ax(ax, "Memory Footprint Staircase — Java 8 -> Java 21 -> Java 25 -> Go -> Rust (512MB Cap)", "Peak Resident Memory (MiB, lower is better)")
+    style_ax(ax, "Memory Footprint Staircase — Java 8 -> Java 21 -> Java 25 -> Go -> Rust (2GB Production Core)", "Peak Resident Memory (MiB, lower is better)")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
-    ax.axhline(512, color="#EF4444", linestyle=":", linewidth=1.4, label="512 MiB Container Limit")
     ax.legend(facecolor="#0F172A", edgecolor="#334155", labelcolor="#F8FAFC")
     add_bar_labels(ax, b1, "{:.0f}")
     add_bar_labels(ax, b2, "{:.0f}")
@@ -332,11 +331,11 @@ def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
     fig.savefig(CHARTS_DIR / "03_memory_staircase.png")
     plt.close(fig)
 
-    # 4. Cold Start TTFT & Docker Image Size
+    # 4. Cold Start TTFT (2GB Production Core) & Docker Image Size
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=200)
-    cs = [p512[s]["cold_start_ms"] for s in stack_ids]
+    cs = [p2g[s]["cold_start_ms"] for s in stack_ids]
     b1 = ax1.bar(x, cs, color=colors, width=0.55)
-    style_ax(ax1, "Cold Start Time-to-First-Health (Median of 3)", "Milliseconds (lower is better)")
+    style_ax(ax1, "Cold Start Time-to-First-Health (2 vCPU / 2GB, Median of 3)", "Milliseconds (lower is better)")
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
     add_bar_labels(ax1, b1, "{:.0f}")
@@ -346,26 +345,26 @@ def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
     style_ax(ax2, "Production Container Image Size", "Megabytes (lower is better)")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels)
-    add_bar_labels(ax2, b2, "{:.0f}")
+    add_bar_labels(ax2, b2, "{:.1f}")
     fig.tight_layout()
     fig.savefig(CHARTS_DIR / "04_cold_start_and_image.png")
     plt.close(fig)
 
-    # 5. EOD 100k Reconciliation Time & Redpanda 200k Async Drain Rate
+    # 5. EOD 100k Reconciliation Time & Redpanda 200k Async Drain Rate (2GB Production Core)
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.2), dpi=200)
-    eod = [p512[s]["w4"]["med_ms"] for s in stack_ids]
+    eod = [p2g[s]["w4"]["med_ms"] for s in stack_ids]
     b1 = ax1.bar(x, eod, color=colors, width=0.55)
-    style_ax(ax1, "W4: End-of-Day Reconciliation (100k Ledger Rows)", "Median Duration (ms, lower is better)")
+    style_ax(ax1, "W4: End-of-Day Reconciliation (100k Ledger Rows, 2GB)", "Median Duration (ms, lower is better)")
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
     add_bar_labels(ax1, b1, "{:.0f}")
 
-    kfk = [p512[s]["w5"]["msgs_per_sec"] for s in stack_ids]
+    kfk = [p2g[s]["w5"]["msgs_per_sec"] for s in stack_ids]
     b2 = ax2.bar(x, kfk, color=colors, width=0.55)
-    style_ax(ax2, "W5: Redpanda Async Clearing Drain (200k Events)", "Messages / Second (higher is better)")
+    style_ax(ax2, "W5: Redpanda Async Clearing Drain (200k Events, 2GB)", "Messages / Second (higher is better)")
     ax2.set_xticks(x)
     ax2.set_xticklabels(labels)
-    add_bar_labels(ax2, b2, "{:.0f}")
+    add_bar_labels(ax2, b2, "{:,.0f}")
     fig.tight_layout()
     fig.savefig(CHARTS_DIR / "05_eod_and_kafka_throughput.png")
     plt.close(fig)
@@ -374,7 +373,7 @@ def generate_charts(p512: dict, p2g: dict, meta: dict, finops: dict):
     fig, ax = plt.subplots(figsize=(10.5, 5.2), dpi=200)
     costs = [finops[s]["monthly_usd"] for s in stack_ids]
     b = ax.bar(x, costs, color=colors, width=0.55)
-    style_ax(ax, "Estimated AWS ECS Fargate Compute Cost — 100M Transfers/Month (3x Peak HA)", "Estimated Monthly USD (lower is better)")
+    style_ax(ax, "Estimated AWS ECS Fargate Compute Cost — 1B Transfers/Month (3x Peak HA)", "Estimated Monthly USD (lower is better)")
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     add_bar_labels(ax, b, "${:.0f}")
@@ -403,8 +402,19 @@ def gap_closed_pct(legacy: float, modern: float, ceiling: float) -> str:
     return f"{max(0.0, min(150.0, pct)):.1f}%"
 
 
+def fmt_or_oom(val: float, fmt: str = "{:.1f}") -> str:
+    return "OOM" if val <= 0.0 else fmt.format(val)
+
+
 def build_markdown_report(env: dict, meta: dict, p512: dict, p2g: dict, finops: dict) -> str:
     j8, j21, j25, go, rs = (
+        p2g["java-8-spring"],
+        p2g["java-21-spring"],
+        p2g["java-25-spring"],
+        p2g["go-service"],
+        p2g["rust-service"],
+    )
+    t8, t21, t25, tgo, trs = (
         p512["java-8-spring"],
         p512["java-21-spring"],
         p512["java-25-spring"],
@@ -413,27 +423,37 @@ def build_markdown_report(env: dict, meta: dict, p512: dict, p2g: dict, finops: 
     )
 
     mem_gap_w1 = gap_closed_pct(j8["w1"]["mem_peak_mib"], j25["w1"]["mem_peak_mib"], rs["w1"]["mem_peak_mib"])
-    mem_gap_w4 = gap_closed_pct(j8["w4"]["mem_peak_mib"], j25["w4"]["mem_peak_mib"], rs["w4"]["mem_peak_mib"])
-    p99_gap_w1 = gap_closed_pct(j8["w1"]["p99"], j25["w1"]["p99"], rs["w1"]["p99"])
-    cs_gap     = gap_closed_pct(j8["cold_start_ms"], j25["cold_start_ms"], rs["cold_start_ms"])
     eod_gap    = gap_closed_pct(j8["w4"]["med_ms"], j25["w4"]["med_ms"], rs["w4"]["med_ms"])
+    cs_gap     = gap_closed_pct(j8["cold_start_ms"], j25["cold_start_ms"], rs["cold_start_ms"])
+    gc_gap     = gap_closed_pct(j8["w4"]["gc_pause_ms"], j25["w4"]["gc_pause_ms"], rs["w4"]["gc_pause_ms"])
 
     lines = [
         "## Benchmark Results & Executive FinOps Evaluation",
         "",
         f"> **Test Environment:** `{env.get('cpu_model', 'Linux Runner')}` ({env.get('cpu_threads', '?')} threads, {env.get('total_ram_gb', '?')} GB RAM) · Docker `{env.get('docker_server', '?')}` · Commit `{str(env.get('git_sha', ''))[:7]}` · Open-model `k6` (`constant-arrival-rate`), {env.get('steady_runs', 3)} runs median.",
         "",
-        "### 1. The AWS re:Invent 2026 Question: Upgrade Java 8 -> Java 25 vs. Rewrite to Go/Rust?",
+        "### 1A. Production Core (`2 vCPU / 2GB` Budget) — Fair Head-to-Head",
         "",
-        "| Dimension (1 vCPU / 512MB Budget) | Java 8 (Legacy) | Java 21 (VT+ZGC) | Java 25 (COH+Leyden) | Go 1.24 | Rust | Gap Closed by Java 8 -> Java 25 |",
+        "| Dimension (2 vCPU / 2GB Production Core) | Java 8 (Legacy) | Java 21 (VT+ZGC) | Java 25 (COH+Leyden) | Go 1.24 | Rust | Gap Closed (Java 8 -> Java 25 vs. Rust) |",
         "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
-        f"| **W1 Transfer p99 Latency (ms)** | {j8['w1']['p99']:.1f} | {j21['w1']['p99']:.1f} | {j25['w1']['p99']:.1f} | {go['w1']['p99']:.1f} | {rs['w1']['p99']:.1f} | **{p99_gap_w1}** |",
+        f"| **W1 Transfer p50 / p99 Latency (ms)** | {j8['w1']['p50']:.2f} / {j8['w1']['p99']:.2f} | {j21['w1']['p50']:.2f} / {j21['w1']['p99']:.2f} | {j25['w1']['p50']:.2f} / {j25['w1']['p99']:.2f} | {go['w1']['p50']:.2f} / {go['w1']['p99']:.2f} | {rs['w1']['p50']:.2f} / {rs['w1']['p99']:.2f} | — |",
         f"| **W1 Steady Peak RSS (MiB)** | {j8['w1']['mem_peak_mib']:.0f} | {j21['w1']['mem_peak_mib']:.0f} | {j25['w1']['mem_peak_mib']:.0f} | {go['w1']['mem_peak_mib']:.0f} | {rs['w1']['mem_peak_mib']:.0f} | **{mem_gap_w1}** |",
-        f"| **W4 EOD 100k Peak RSS (MiB)** | {j8['w4']['mem_peak_mib']:.0f} | {j21['w4']['mem_peak_mib']:.0f} | {j25['w4']['mem_peak_mib']:.0f} | {go['w4']['mem_peak_mib']:.0f} | {rs['w4']['mem_peak_mib']:.0f} | **{mem_gap_w4}** |",
+        f"| **W1 Average CPU Utilization (%)** | {j8['w1']['cpu_avg']:.1f}% | {j21['w1']['cpu_avg']:.1f}% | {j25['w1']['cpu_avg']:.1f}% | {go['w1']['cpu_avg']:.1f}% | {rs['w1']['cpu_avg']:.1f}% | — |",
         f"| **W4 EOD 100k Duration (ms)** | {j8['w4']['med_ms']:.0f} | {j21['w4']['med_ms']:.0f} | {j25['w4']['med_ms']:.0f} | {go['w4']['med_ms']:.0f} | {rs['w4']['med_ms']:.0f} | **{eod_gap}** |",
+        f"| **W4 EOD 100k Peak RSS (MiB)** | {j8['w4']['mem_peak_mib']:.0f} | {j21['w4']['mem_peak_mib']:.0f} | {j25['w4']['mem_peak_mib']:.0f} | {go['w4']['mem_peak_mib']:.0f} | {rs['w4']['mem_peak_mib']:.0f} | — |",
+        f"| **W4 Total GC Pause Time (ms)** | {j8['w4']['gc_pause_ms']:.1f} | {j21['w4']['gc_pause_ms']:.1f} | {j25['w4']['gc_pause_ms']:.1f} | {go['w4']['gc_pause_ms']:.1f} | {rs['w4']['gc_pause_ms']:.1f} | **{gc_gap}** |",
         f"| **Cold Start TTFT (ms)** | {j8['cold_start_ms']:.0f} | {j21['cold_start_ms']:.0f} | {j25['cold_start_ms']:.0f} | {go['cold_start_ms']:.0f} | {rs['cold_start_ms']:.0f} | **{cs_gap}** |",
-        f"| **W5 Redpanda Drain (msgs/sec)** | {j8['w5']['msgs_per_sec']:,.0f} | {j21['w5']['msgs_per_sec']:,.0f} | {j25['w5']['msgs_per_sec']:,.0f} | {go['w5']['msgs_per_sec']:,.0f} | {rs['w5']['msgs_per_sec']:,.0f} | — |",
-        f"| **Est. AWS Fargate / Month (100M tx)** | ${finops['java-8-spring']['monthly_usd']:.0f} | ${finops['java-21-spring']['monthly_usd']:.0f} | ${finops['java-25-spring']['monthly_usd']:.0f} | ${finops['go-service']['monthly_usd']:.0f} | ${finops['rust-service']['monthly_usd']:.0f} | — |",
+        f"| **W5 Redpanda 200k Drain (msgs/sec)** | {j8['w5']['msgs_per_sec']:,.0f} | {j21['w5']['msgs_per_sec']:,.0f} | {j25['w5']['msgs_per_sec']:,.0f} | {go['w5']['msgs_per_sec']:,.0f} | {rs['w5']['msgs_per_sec']:,.0f} | — |",
+        f"| **Est. AWS Fargate / Month (1B tx)** | ${finops['java-8-spring']['monthly_usd']:,.0f} | ${finops['java-21-spring']['monthly_usd']:,.0f} | ${finops['java-25-spring']['monthly_usd']:,.0f} | ${finops['go-service']['monthly_usd']:,.0f} | ${finops['rust-service']['monthly_usd']:,.0f} | — |",
+        "",
+        "### 1B. Tight Cloud Container (`1 vCPU / 512MB` Budget & `256MB` Survival Test)",
+        "",
+        "| Dimension (1 vCPU / 512MB Tight Budget) | Java 8 (Legacy) | Java 21 (VT+ZGC) | Java 25 (COH+Leyden) | Go 1.24 | Rust |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+        f"| **W1 Transfer p99 Latency (ms)** | {fmt_or_oom(t8['w1']['p99'])} | {fmt_or_oom(t21['w1']['p99'])} | {fmt_or_oom(t25['w1']['p99'])} | {fmt_or_oom(tgo['w1']['p99'])} | {fmt_or_oom(trs['w1']['p99'])} |",
+        f"| **W1 Steady Peak RSS (MiB)** | {fmt_or_oom(t8['w1']['mem_peak_mib'], '{:.0f}')} | {fmt_or_oom(t21['w1']['mem_peak_mib'], '{:.0f}')} | {fmt_or_oom(t25['w1']['mem_peak_mib'], '{:.0f}')} | {fmt_or_oom(tgo['w1']['mem_peak_mib'], '{:.0f}')} | {fmt_or_oom(trs['w1']['mem_peak_mib'], '{:.0f}')} |",
+        f"| **W4 EOD 100k Duration (ms)** | {fmt_or_oom(t8['w4']['med_ms'], '{:.0f}')} | {fmt_or_oom(t21['w4']['med_ms'], '{:.0f}')} | {fmt_or_oom(t25['w4']['med_ms'], '{:.0f}')} | {fmt_or_oom(tgo['w4']['med_ms'], '{:.0f}')} | {fmt_or_oom(trs['w4']['med_ms'], '{:.0f}')} |",
+        f"| **Cold Start TTFT (ms)** | {t8['cold_start_ms']:.0f} | {t21['cold_start_ms']:.0f} | {t25['cold_start_ms']:.0f} | {tgo['cold_start_ms']:.0f} | {trs['cold_start_ms']:.0f} |",
         "",
         "### 2. Visual Analysis",
         "",
@@ -452,12 +472,12 @@ def build_markdown_report(env: dict, meta: dict, p512: dict, p2g: dict, finops: 
         "#### EOD Reconciliation Latency & Async Redpanda Clearing Throughput",
         "![EOD and Kafka Throughput](results/charts/05_eod_and_kafka_throughput.png)",
         "",
-        "#### AWS ECS Fargate Monthly Cost Model (100M Multi-Currency Transfers/Month)",
+        "#### AWS ECS Fargate Monthly Cost Model (1 Billion Multi-Currency Transfers/Month)",
         "![AWS FinOps Cost](results/charts/06_aws_finops_cost.png)",
         "",
         "### 3. Complete Corporate Engineering & Reliability Scorecard",
         "",
-        "| Stack | Survived 256MB? | Image Size (MB) | Build Time (s) | Source LOC | W3 Hot-Account p99 (ms) | W3 Deadlocks / 5xx | 2GB Profile W1 p99 (ms) | Fargate Fleet (100M tx/mo) |",
+        "| Stack | Survived 256MB? | Image Size (MB) | Build Time (s) | Source LOC | W3 Hot-Account p99 (ms) | W3 Deadlocks / 5xx | 2GB Profile W1 p99 (ms) | Fargate Fleet (1B tx/mo) |",
         "| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |",
     ]
 
@@ -521,7 +541,7 @@ def main():
     p2g  = collect_profile_data("2g_2vcpu")
 
     finops = {
-        s_id: estimate_fargate_monthly_cost(p512[s_id], budget_vcpu=1.0)
+        s_id: estimate_fargate_monthly_cost(p2g[s_id], budget_vcpu=2.0)
         for s_id, _, _ in STACKS
     }
 

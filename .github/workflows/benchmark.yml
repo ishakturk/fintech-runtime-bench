@@ -101,7 +101,7 @@ jobs:
             docs/BENCHMARK_REPORT.md
 
       - name: Push Results Branch & Open PR
-        if: ${{ github.event.inputs.commit_results == true }}
+        if: ${{ inputs.commit_results == true || github.event.inputs.commit_results == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

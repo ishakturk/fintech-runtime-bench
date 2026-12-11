@@ -24,7 +24,7 @@ use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt, EnvFilte
 
 use crate::{
     config::{AppMode, Config},
-    handlers::AppState,
+    handlers::{AppState, RedisPool},
     metrics::Metrics,
     sanctions::SanctionsIndex,
 };
@@ -93,10 +93,16 @@ async fn main() -> anyhow::Result<()> {
             let redis_url = config.redis_url();
             let redis_client =
                 redis::Client::open(redis_url.as_str()).context("Invalid Redis URL")?;
-            let redis_manager = redis::aio::ConnectionManager::new(redis_client)
-                .await
-                .context("Failed to connect to Redis")?;
-            tracing::info!(url = %redis_url, "Connected to Redis");
+            let mut redis_conns = Vec::with_capacity(8);
+            for _ in 0..8 {
+                let conn = redis_client
+                    .get_multiplexed_async_connection()
+                    .await
+                    .context("Failed to connect to Redis")?;
+                redis_conns.push(conn);
+            }
+            let redis_pool = RedisPool::new(redis_conns);
+            tracing::info!(url = %redis_url, pool_size = 8, "Connected to Redis pool");
 
             if config.outbox_enabled {
                 let outbox_pool = pool.clone();
@@ -107,7 +113,7 @@ async fn main() -> anyhow::Result<()> {
                 }));
             }
 
-            (Some(pool), Some(redis_manager))
+            (Some(pool), Some(redis_pool))
         }
         AppMode::Consumer => {
             let brokers = config.kafka_brokers.clone();

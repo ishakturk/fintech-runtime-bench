@@ -14,6 +14,6 @@ COPY --from=builder /app/target/app.jar /app/app.jar
 
 EXPOSE 8080
 
-ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom"
+ENV JVM_MAX_RAM_PCT="55.0"
 
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -XX:+UseContainerSupport -XX:MaxRAMPercentage=${JVM_MAX_RAM_PCT} -XX:ReservedCodeCacheSize=48m -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom -jar /app/app.jar"]
