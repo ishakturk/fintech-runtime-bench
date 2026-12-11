@@ -33,6 +33,7 @@ func NewOutboxPublisher(pool *pgxpool.Pool, brokers []string) (*OutboxPublisher,
 	client, err := kgo.NewClient(
 		kgo.SeedBrokers(brokers...),
 		kgo.ProduceRequestTimeout(10*time.Second),
+		kgo.ProducerBatchCompression(kgo.NoCompression()),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("create kafka producer client: %w", err)
