@@ -18,9 +18,10 @@ RUN mkdir -p src \
     && cargo build --release \
     && rm -rf src
 
-# Build the real application binary
+# Build the real application binary (invalidate dummy main.rs fingerprint)
 COPY src ./src
-RUN rm -f target/release/rust-service target/release/deps/rust_service* \
+RUN rm -rf target/release/rust-service target/release/deps/rust_service* target/release/.fingerprint/rust-service-* \
+    && touch src/main.rs \
     && cargo build --release
 
 FROM debian:bookworm-slim AS runtime
