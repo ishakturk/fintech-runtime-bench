@@ -79,7 +79,7 @@ print(f"{ts},{cpu},{mib(u)},{mib(l)},{mp}")
 
 echo "=== Capturing Hardware Environment ==="
 python3 -c '
-import json, os, platform, subprocess, datetime
+import datetime, json, os, platform, subprocess, sys
 cpu = platform.processor() or "unknown"
 try:
     for line in open("/proc/cpuinfo"):
@@ -111,6 +111,16 @@ open(sys.argv[1], "w").write(json.dumps(info, indent=2))
 
 docker build -t frb-bench-tools -f "${REPO_ROOT}/benchmarks/Dockerfile.tools" "${REPO_ROOT}/benchmarks"
 docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" up -d postgres redis redpanda redpanda-init sanctions-init prometheus grafana
+echo "=== Waiting for Postgres, Redis, Redpanda & Sanctions Seed ==="
+for i in $(seq 1 60); do
+  if docker exec frb-postgres pg_isready -U fintech -d fintech >/dev/null 2>&1 \
+     && docker exec frb-redis redis-cli ping >/dev/null 2>&1 \
+     && [ "$(docker inspect -f '{{.State.Status}}' frb-sanctions-init 2>/dev/null || echo running)" = "exited" ] \
+     && [ "$(docker inspect -f '{{.State.Status}}' frb-redpanda-init 2>/dev/null || echo running)" = "exited" ]; then
+    break
+  fi
+  sleep 2
+done
 
 META_JSON="{}"
 
@@ -122,7 +132,8 @@ for stack in ${STACKS}; do
   docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" build "${stack}"
   t1=$(date +%s)
   build_sec=$(( t1 - t0 ))
-  img_bytes=$(docker image inspect "fintech-runtime-bench-${stack}" --format "{{.Size}}")
+  img_id=$(docker compose -f "${REPO_ROOT}/infra/docker-compose.yml" -f "${REPO_ROOT}/infra/docker-compose.services.yml" --profile "${profile}" images -q "${stack}" | head -n 1)
+  img_bytes=$(docker image inspect "${img_id}" --format "{{.Size}}")
   img_mb=$(python3 -c "print(round(${img_bytes}/(1024*1024), 2))")
   loc=$(find "${REPO_ROOT}/services/${stack}" -type f \( -name '*.java' -o -name '*.go' -o -name '*.rs' \) -exec cat {} + | wc -l)
 
@@ -147,6 +158,7 @@ for stack in ${STACKS}; do
     export APP_MODE="api" RISK_VELOCITY_LIMIT="1000000"
     out_dir="${RESULTS_ROOT}/${budget}/${stack}"
     mkdir -p "${out_dir}"
+    chmod -R 777 "${out_dir}"
 
     # Cold start 3x
     cs_vals=()
@@ -170,7 +182,8 @@ for stack in ${STACKS}; do
       grafana/k6:0.55.0 run /scripts/w2_cold_start_spike.js || true
     kill "${spid}" 2>/dev/null || true
 
-    # W1: Steady Mixed Traffic
+    # W1: Steady Mixed Traffic (wait for healthy before starting)
+    wait_healthy 60 >/dev/null || true
     for run in $(seq 1 "${STEADY_RUNS}"); do
       reset_state
       spid=$(start_sampler "${container}" "${out_dir}/w1_run${run}_stats.csv")

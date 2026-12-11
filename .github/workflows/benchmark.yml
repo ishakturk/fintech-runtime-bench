@@ -71,4 +71,4 @@ jobs:
             --base main \
             --head "${BRANCH}" \
             --title "bench(results): verified 5-stack benchmark results, charts & FinOps report" \
-            --body "Automated execution of the full W1–W5 benchmark matrix across Java 8, Java 21, Java 25, Go 1.24, and Rust on clean Linux hardware.\n\nCloses #9"
+            --body "Automated execution of the full W1–W5 benchmark matrix across Java 8, Java 21, Java 25, Go 1.24, and Rust on clean Linux hardware.\n\nCloses #9" || echo "Branch ${BRANCH} pushed; create PR via gh CLI."

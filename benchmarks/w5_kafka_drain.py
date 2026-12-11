@@ -36,7 +36,6 @@ def seed_topic(brokers: str, topic: str, count: int) -> dict:
         acks=1,
         linger_ms=20,
         batch_size=131072,
-        compression_type="lz4",
     )
     t0 = time.perf_counter()
     for i in range(count):
